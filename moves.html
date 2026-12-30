@@ -1,0 +1,877 @@
+<!doctype html><html lang="hu" data-theme="light" data-edition="pink"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mozgástár</title><meta name="theme-color" content="#F8C8D7"><meta name="mobile-web-app-capable" content="yes"><meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><script>document.documentElement.dataset.motion=matchMedia('(prefers-reduced-motion:reduce)').matches?'off':'on'</script><style>@font-face{font-family:'Anybody';font-style:normal;font-weight:100 900;font-stretch:50% 150%;font-display:swap;src:url(fonts/anybody-latin.woff2) format('woff2')}@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-stretch:75% 100%;font-display:swap;src:url(fonts/instrument-sans-latin.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:#F4F2EE;--surface:#fff;--fg:#141414;--muted:#4A5056;--faint:#666D74;--line:#D6D1C9;--ink:#141414;--accent-ink:#190B07;
+--c-run:#F0381C;--c-bike:#F6B91C;--c-bike-edge:#8A6200;--c-lemon:#C2A100;--c-orange:#F0381C;--c-brown:#662705;--c-blue:#2773EE;--c-petrol:#025884;--c-amber:#EEA743;--c-violet:#9B31AB;
+--c-green:#3D650E;--c-grey:#81878D;--c-teal:#25786D;--c-crimson:#A3114F;--c-indigo:#3C1870;--c-slate:#4A535B;
+--c-amber-ink:#845A0F;--c-crimson-ink:#A3114F;
+--seq-1:#CCE3FD;--seq-2:#9DC8F7;--seq-3:#6AABF1;--seq-4:#338CED;--seq-5:#2370CD;--seq-6:#1757AC;--seq-7:#0E3D7E;--ord-1:#84B9F3;--ord-2:#257DE0;--ord-3:#0F4A96;
+
+--accent:var(--c-orange);
+--sport-run:var(--c-run);--sport-bike:var(--c-bike);--sport-swim:var(--poster-swim);--sport-strength:var(--poster-strength);--sport-bike-edge:var(--c-bike-edge);--sport-other:var(--poster-other);--sport-rest:var(--c-slate);
+--macro-carb:var(--poster-food-carb);--macro-protein:var(--poster-food-protein);--macro-fat:var(--poster-food-fat);--macro-alcohol:var(--poster-air-3);
+--drink-water:var(--c-petrol);--drink-other:var(--c-grey);--drink-alcohol:var(--fg);
+--sleep-deep:var(--poster-sleep-deep);--sleep-light:var(--poster-sleep-light);--sleep-rem:var(--poster-sleep-rem);--sleep-awake:var(--poster-sleep-awake);
+--series-1:var(--c-teal);--series-2:var(--c-violet);--series-3:var(--c-brown);
+--src-usb:var(--series-1);--src-ble:var(--series-2);--src-ref:var(--series-3);
+--status-good:var(--c-green);--status-warn:var(--c-amber);--status-warn-ink:var(--c-amber-ink);
+--status-bad:var(--c-crimson);--status-bad-ink:var(--c-crimson-ink);--limit:var(--c-crimson);--estimated:var(--c-grey);
+--env-temp:var(--c-orange);--env-rh:var(--c-blue);--env-co2:var(--c-brown);--env-pm:var(--c-violet);--env-voc:var(--c-green);
+--env-noise:var(--c-petrol);--env-light:var(--c-amber);--env-press:var(--c-grey);
+
+--fig-void:var(--bg);--fig-ground:var(--bg);--fig-plate:var(--surface);--fig-grid:var(--line);--fig-fill:var(--line);
+--fig-shade:var(--faint);--fig-soft:var(--faint);--fig-edge:var(--faint);--fig-label:var(--muted);--fig-note:var(--faint);
+--fig-strong:var(--fg);--fig-ink:var(--fg);--fig-line:var(--fg);--fig-axis:var(--fg);--fig-ref:var(--muted);
+--fig-hi:var(--accent);--fig-glow:var(--accent);--fig-hot:var(--accent);--fig-mark:var(--fg);--fig-mark-ink:var(--bg);--fig-shadow:var(--shade);
+--fig-map-green:var(--line);--fig-map-water:var(--line);--fig-map-water-label:var(--faint);--fig-map-light:var(--surface);--fig-map-rail:var(--line);
+
+--fig-seq-1:#ED905E;--fig-seq-2:#DB6B25;--fig-seq-3:#B85207;--fig-seq-4:#914006;--fig-seq-5:#6B2E04;
+--fig-div-1:#0052B4;--fig-div-2:#3D7EDE;--fig-div-3:#83ADEA;--fig-div-4:#B4B6B8;--fig-div-5:#ED905E;--fig-div-6:#C95B0A;--fig-div-7:#8D3D00;
+--shade:#000;
+--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+--mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;--font:var(--sans);
+--display:"Anybody","Instrument Sans",system-ui,sans-serif;--r-card:20px;--r-ctl:12px;--chip-radius:999px;
+
+--poster-run:#F0381C;--poster-run-ink:#190B07;--poster-run-word:#FFF3E2;
+--poster-bike:#F6B91C;--poster-bike-ink:#1A1712;--poster-bike-word:#1A1712;
+--poster-swim:#2160E0;--poster-swim-ink:#F1EBDD;--poster-swim-word:#F1EBDD;--poster-swim-water:#1FA9E6;--poster-swim-deep:#7FE0F5;
+--poster-strength:#00C07E;--poster-strength-ink:#1A1712;--poster-strength-word:#1A1712;
+
+--mark-main:#9F2A26;--mark-help:#F67054;
+--poster-rest:#2B3036;--poster-rest-ink:#F1EBDD;--poster-other:#626A73;--poster-other-ink:#F1EBDD;
+--poster-sleep:#6B32B8;--poster-sleep-ink:#F1EBDD;--poster-sleep-word:#FFF3E2;--poster-sleep-band:#2B0A3D;
+
+--poster-sleep-deep:#2B0A3D;--poster-sleep-light:#C9B6F2;--poster-sleep-rem:#7FE0F5;--poster-sleep-awake:#FFC94D;--poster-part-ink:#1F0A2E;
+--poster-food:#0B7A53;--poster-food-ink:#F1EBDD;--poster-food-plate:#0A6244;--poster-food-carb:#FFF3E2;--poster-food-protein:#2B0A3D;--poster-food-fat:#FFC94D;
+--poster-air:#9EDCE8;--poster-air-ink:#1A1712;--poster-air-glass:#E4F6FA;--poster-air-1:#FFF8EC;--poster-air-2:#F7B3C6;--poster-air-3:#D71454;--poster-air-4:#8A0F45;--poster-air-5:#3D0A26;
+--poster-head:#15181C;--poster-train:#262C33;--poster-train-ink:#F1EBDD;--poster-train-2:#3D464F;
+--paper:#FFF3E2;--paper-ink:#190B07;--paper-2:#EBD9BB;--paper-water:#8FD3E6;
+
+
+--plate:#24262D;--plate-20:#2F62F0;--plate-15:#F2B705;--plate-10:#23994A;--plate-5:#F7F4EC;--plate-2-5:#E5342A;--plate-1-25:#9BA2AA;
+--param-co2:#662705;--param-temp:#C23A00;--param-pm:#9B31AB;--param-noise:#025884;--param-light:#EEA743;--param-rh:#2160E0;--param-voc:#3D650E;--param-nox:#1F665C;--param-ch2o:#3C1870;--param-press:#4A535B}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141414;--surface:#1E2124;--fg:#F2F0ED;--muted:#B9BEC3;--faint:#8E959B;--line:#33383D;--ink:#F2F0ED;--accent-ink:#141414;
+--c-run:#F0381C;--c-bike:#F6B91C;--c-bike-edge:#F6B91C;--c-lemon:#F2E85C;--c-orange:#FF5233;--c-brown:#9A5E2F;--c-blue:#3E5FE1;--c-petrol:#0A819D;--c-amber:#FBC031;--c-violet:#B47EFA;
+--c-green:#66AD56;--c-grey:#B9BEC3;--c-teal:#59E0AD;--c-crimson:#F2709F;--c-indigo:#4C3E6E;--c-slate:#6E757C;
+--c-amber-ink:#FBC031;--c-crimson-ink:#F2709F;
+--seq-1:#0E3D7E;--seq-2:#1757AC;--seq-3:#2370CD;--seq-4:#338CED;--seq-5:#6AABF1;--seq-6:#9DC8F7;--seq-7:#CCE3FD;--ord-1:#1757AC;--ord-2:#338CED;--ord-3:#9DC8F7;}}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141414;--surface:#1E2124;--fg:#F2F0ED;--muted:#B9BEC3;--faint:#8E959B;--line:#33383D;--ink:#F2F0ED;--accent-ink:#141414;
+--c-run:#F0381C;--c-bike:#F6B91C;--c-bike-edge:#F6B91C;--c-lemon:#F2E85C;--c-orange:#FF5233;--c-brown:#9A5E2F;--c-blue:#3E5FE1;--c-petrol:#0A819D;--c-amber:#FBC031;--c-violet:#B47EFA;
+--c-green:#66AD56;--c-grey:#B9BEC3;--c-teal:#59E0AD;--c-crimson:#F2709F;--c-indigo:#4C3E6E;--c-slate:#6E757C;
+--c-amber-ink:#FBC031;--c-crimson-ink:#F2709F;
+--seq-1:#0E3D7E;--seq-2:#1757AC;--seq-3:#2370CD;--seq-4:#338CED;--seq-5:#6AABF1;--seq-6:#9DC8F7;--seq-7:#CCE3FD;--ord-1:#1757AC;--ord-2:#338CED;--ord-3:#9DC8F7;}
+
+:root[data-edition=pink]{--bg:#F8C8D7;--surface:#FFF7FA;--fg:#24131B;--muted:#663F50;--faint:#7A5464;--line:#E4A9BD;--ink:#24131B;--poster-strength:#EF87AA;--poster-strength-ink:#24131B;--poster-strength-word:#24131B}
+
+.fig-scene,.map3d,figure.ill{--fig-void:#0A0B0C;--fig-ground:#111315;--fig-plate:#171A1D;--fig-grid:#23282D;--fig-fill:#30363D;
+--fig-shade:#4A525A;--fig-soft:#6B747C;--fig-edge:#8A9199;--fig-label:#9AA1A8;--fig-note:#8A9199;
+--fig-strong:#C9CED3;--fig-ink:#F2F0ED;--fig-line:#F2F0ED;--fig-axis:#F2F0ED;--fig-ref:#9AA1A8;
+--fig-hi:#FF5233;--fig-glow:#F0381C;--fig-hot:#FFF1B8;--fig-mark:#F2F0ED;--fig-mark-ink:#141414;--fig-shadow:#000;
+--fig-map-green:#141A16;--fig-map-water:#17212B;--fig-map-water-label:#5F7386;--fig-map-light:#2A2F34;--fig-map-rail:#1F2327;
+--ill-paper:var(--fig-ground);--ill-plate:var(--fig-plate);--ill-grid:var(--fig-grid);--ill-fill:var(--fig-fill);
+--ill-shade:var(--fig-shade);--ill-soft:var(--fig-soft);--ill-edge:var(--fig-edge);--ill-mid:var(--fig-label);
+--ill-dark:var(--fig-strong);--ill-ink:var(--fig-ink);--ill-frame:var(--fig-ink);--ill-route:var(--fig-hi)}
+
+.map3d.paper{--fig-void:var(--poster-other);--fig-ground:#F7EDDB;--fig-plate:#FFFFFF;--fig-grid:#E6D8C0;--fig-fill:#FFFFFF;--fig-shade:#454B52;--fig-soft:#CDB994;
+--fig-edge:#5A4E3C;--fig-label:#5A4E3C;--fig-hi:#190B07;--fig-glow:#FFFFFF;--fig-hot:#F0381C;--fig-mark:#190B07;--fig-mark-ink:#FFF3E2;--fig-ink:#190B07;--fig-shadow:#2B3036;
+--fig-map-green:#CFE0B4;--fig-map-water:#8FD3E6;--fig-map-water-label:#1D6079;--fig-map-light:#FFF9EE;--fig-map-rail:#DCCBAC}
+.g-run .map3d.paper{--fig-void:var(--poster-run);--fig-hi:#F0381C;--fig-hot:#190B07;--fig-shade:#B5230C;--fig-shadow:#8E1A08}
+.g-bike .map3d.paper{--fig-void:var(--poster-bike);--fig-hi:#1A1712;--fig-shade:#C48A00;--fig-shadow:#9A6C00}
+.g-swim .map3d.paper{--fig-void:var(--poster-swim);--fig-hi:#2160E0;--fig-shade:#143F9B;--fig-shadow:#0D2C70}
+
+.map3d.heat{--fig-ground:#EFEBE3;--fig-map-green:#DDE5D2;--fig-map-water:#A9DCEA;--fig-map-water-label:#2B6C84;--fig-plate:#E0D9CC;--fig-map-rail:#D3CBBD;--fig-grid:#FFFFFF;--fig-fill:#FFFFFF;
+--fig-edge:#3A4046;--fig-label:#3A4046;--sport-bike-edge:#8A6200;--sport-other:#626A73;--heat-case:.32}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .map3d.heat{--fig-ground:#15181C;--fig-map-green:#1A2422;--fig-map-water:#1C3A52;--fig-map-water-label:#6FA3C4;--fig-plate:#20252B;--fig-map-rail:#2A3037;--fig-grid:#252B32;--fig-fill:#343C45;
+--fig-edge:#A9B1B8;--fig-label:#A9B1B8;--sport-bike-edge:#15181C;--sport-other:#AEB7BF;--heat-case:.5}}
+:root[data-theme=dark] .map3d.heat{--fig-ground:#15181C;--fig-map-green:#1A2422;--fig-map-water:#1C3A52;--fig-map-water-label:#6FA3C4;--fig-plate:#20252B;--fig-map-rail:#2A3037;--fig-grid:#252B32;--fig-fill:#343C45;
+--fig-edge:#A9B1B8;--fig-label:#A9B1B8;--sport-bike-edge:#15181C;--sport-other:#AEB7BF;--heat-case:.5}
+
+.fig-scene [stroke="var(--fig-hi)"],figure.ill [stroke="var(--ill-route)"]{filter:drop-shadow(0 0 2.5px var(--fig-glow))}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 var(--sans);font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--display);font-stretch:88%;font-weight:800;line-height:1.12}
+h1{font-size:34px;margin:0 0 6px}
+h2{font-size:24px;margin:40px 0 10px}
+h3{font-size:18px}
+button,input,select{font-family:var(--sans)}
+:focus-visible{outline:3px solid var(--c-blue);outline-offset:2px}
+.sub{color:var(--muted);margin:0 0 18px}
+code,kbd{font-family:var(--mono);font-size:.92em}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
+
+
+nav.site{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin:0 0 22px;padding:6px;background:var(--surface);border-radius:var(--r-card)}
+nav.site b{font:800 18px/1 var(--display);font-stretch:88%;padding:10px 14px 8px 12px}
+nav.site a,nav.site span,a.gear{color:var(--fg);text-decoration:none}
+nav.site a{display:flex;align-items:center;padding:8px 13px;font-size:14px;font-weight:500;border-radius:999px}
+nav.site a:hover{background:var(--bg)}
+nav.site a.on,nav.site a.on span,a.gear.corner.on{background:var(--fg);color:var(--bg);font-weight:600}
+
+nav.site a.gear{padding:8px}nav.site .lamp{margin-left:auto}
+.lamp{appearance:none;background:none;border:0;color:var(--fg);padding:8px;border-radius:999px;cursor:pointer}.lamp:hover{background:var(--bg)}
+.lamp .moon{display:none}:root[data-theme=dark] .lamp .moon{display:inline}:root[data-theme=dark] .lamp .sun{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lamp .moon{display:inline}:root:not([data-theme=light]) .lamp .sun{display:none}}
+.lamp svg,.gear svg{width:22px;height:22px;padding:0;border:0;background:none;display:block}
+a.gear.corner,.lamp.corner{display:none}
+
+
+nav.subnav{display:flex;flex-wrap:wrap;gap:4px;margin:-10px 0 20px}
+nav.subnav a{color:var(--muted);text-decoration:none;padding:6px 13px;font-size:14px;border-radius:999px;border:1px solid transparent}
+nav.subnav a.on{color:var(--fg);font-weight:600;border-color:var(--fg)}
+
+nav.views{display:flex;gap:18px;margin:-8px 0 18px 14px;font-size:14px}
+nav.views a{color:var(--muted);text-decoration:none;padding:4px 0;border-bottom:3px solid transparent}
+nav.views a.on{color:var(--fg);font-weight:600;border-color:var(--fg)}
+.chip{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--fg);
+padding:4px 12px;cursor:pointer;border-radius:var(--chip-radius)}
+.chip.on{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+
+summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}summary:after{content:"▾";display:inline-block;margin-left:8px;color:var(--muted);font:400 14px var(--sans)}details[open]>summary:after{content:"▴"}
+.month>summary:after,.wo>summary:after,.month[open]>summary:after,.wo[open]>summary:after{content:none}
+
+details.more{margin:10px 0}details.more>summary{cursor:pointer;display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;padding:0 18px;border-radius:999px;background:var(--surface);color:var(--fg);font-size:14px;font-weight:600}
+
+details.more[open]>summary{margin-bottom:12px}
+
+@supports selector(::details-content){:root{interpolate-size:allow-keywords}
+details::details-content{block-size:0;opacity:0;overflow-y:clip;transition:block-size .24s cubic-bezier(.2,.7,.2,1),opacity .18s ease,content-visibility .24s allow-discrete,overflow-y 0s allow-discrete}
+details[open]::details-content{block-size:auto;opacity:1;overflow-y:visible;transition:block-size .26s cubic-bezier(.2,.7,.2,1),opacity .2s ease,content-visibility .26s allow-discrete,overflow-y 0s .26s allow-discrete}
+html[data-motion=off] ::details-content{transition-duration:.01ms!important;transition-delay:0s!important}}
+
+dialog{border:0;padding:0;margin:auto auto 0;width:min(560px,100%);max-width:none;max-height:88dvh;background:var(--surface);color:var(--fg);border-radius:24px 24px 0 0;
+opacity:0;translate:0 18px;transition:opacity .18s ease,translate .24s cubic-bezier(.2,.7,.2,1),overlay .24s allow-discrete,display .24s allow-discrete}
+dialog[open]{opacity:1;translate:0 0}
+dialog::backdrop{background:color-mix(in srgb,var(--shade) 55%,transparent);opacity:0;transition:opacity .2s ease,overlay .24s allow-discrete,display .24s allow-discrete}
+dialog[open]::backdrop{opacity:1}
+@starting-style{dialog[open]{opacity:0;translate:0 18px}dialog[open]::backdrop{opacity:0}}
+@media (min-width:900px){dialog{margin:auto;border-radius:24px}}
+[role=status].bad,[role=alert].bad{color:var(--status-bad-ink)!important}
+
+dialog.ask{width:min(440px,100%);box-sizing:border-box;padding:22px 20px calc(20px + env(safe-area-inset-bottom));font:500 16px/1.45 var(--sans)}dialog.ask[open]{display:grid;gap:18px}
+.ask p{margin:0;white-space:pre-line;overflow-wrap:anywhere}.ask div{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.ask input{font:inherit;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--r-ctl);background:var(--bg);color:var(--fg);width:100%;box-sizing:border-box}
+.ask button{min-height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--bg);color:var(--fg);font:600 16px var(--sans);cursor:pointer}.ask button.yes{background:var(--fg);color:var(--bg)}.ask button.bad{background:none;color:var(--status-bad-ink);box-shadow:inset 0 0 0 2px var(--status-bad-ink)}
+
+html[data-motion=off] *,html[data-motion=off] *::before,html[data-motion=off] *::after,html[data-motion=off] ::backdrop{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+span.chip{display:inline-flex;align-items:center;gap:6px;cursor:default}
+
+
+.today-card{--p:var(--poster-rest);--pi:var(--poster-rest-ink);background:var(--surface);border-radius:var(--r-card);overflow:hidden;
+padding:0 20px 18px;margin:0 0 16px;display:grid;gap:10px}
+.today-card.run{--p:var(--poster-run);--pi:var(--poster-run-ink)}.today-card.bike{--p:var(--poster-bike);--pi:var(--poster-bike-ink)}
+
+.mk{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--mark-main);margin-right:6px;box-shadow:0 0 0 1px color-mix(in srgb,currentColor 45%,transparent)}.mk.h{background:var(--mark-help)}.nofig .mk{display:none}
+.today-card.swim{--p:var(--poster-swim);--pi:var(--poster-swim-ink)}.today-card.strength{--p:var(--poster-strength);--pi:var(--poster-strength-ink)}
+.today-card .head{background:var(--p);color:var(--pi);margin:0 -20px 4px;padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px}
+.today-card .head>div{flex:1 1 260px;min-width:0}
+.today-card .head svg.kin{flex:0 1 300px;min-width:0;height:auto;order:2}
+.today-card .k{font-size:14px;font-weight:500}
+.today-card .t{font:800 27px/1.12 var(--display);font-stretch:86%;margin-top:3px;overflow-wrap:break-word}
+
+.today-card .t .sp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.today-card ol.steps{margin:0;padding-left:22px}
+.today-card ol.steps li::marker{color:var(--faint)}
+@media (max-width:640px){.today-card .head svg.kin{order:-1;flex-basis:100%;max-width:none;margin:-4px 0 0}}
+
+.st{display:inline-block;font-size:13px;font-weight:600;border-radius:999px;
+padding:2px 11px;border:2px solid var(--fg);line-height:1.4;white-space:nowrap}
+.st::first-letter{text-transform:uppercase}
+.st.done{background:var(--fg);color:var(--bg)}
+.st.missed{border-color:var(--status-warn-ink);color:var(--status-warn-ink)}
+.st.skipped{border-color:var(--faint);color:var(--faint)}
+.st-d{font-size:13px;color:var(--muted)}
+.today-card .st-line{margin:0}
+.today-card.done .st{font-size:14px;padding:3px 13px}
+.today-card.done .t{text-decoration:none}
+.today-card.done ol.steps{color:var(--faint);font-size:13px}
+
+.daynav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.daynav button{font:inherit;font-size:14px;padding:7px 13px;border:1px solid var(--line);background:var(--surface);
+color:var(--fg);cursor:pointer;border-radius:999px;min-height:44px}
+.daynav button:disabled{opacity:.4;cursor:default}
+.daynav b{font-size:16px;font-weight:600;min-width:13em;text-align:center}
+.daynav a{font-size:13px}
+.daynav~.today-card .head .k{display:none}
+
+@media (max-width:640px){.daynav{gap:6px}.daynav b{min-width:0;flex:1 1 0;font-size:15px}.daynav>a,.daynav>span{flex:0 0 100%}}
+.today-card .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media (max-width:640px){
+html body{padding-bottom:76px}
+nav.site{position:fixed;left:0;right:0;bottom:0;z-index:10;margin:0;border-radius:var(--r-card) var(--r-card) 0 0;
+padding:7px 6px calc(7px + env(safe-area-inset-bottom));flex-wrap:nowrap;gap:0;box-shadow:0 -1px 0 var(--line)}
+nav.site b,nav.site a.gear,nav.site .lamp{display:none}
+a.gear.corner,.lamp.corner{display:block;position:absolute;top:8px;right:10px;z-index:10;padding:11px;border-radius:999px}.lamp.corner{right:54px}
+nav.site a{justify-content:center;white-space:nowrap;font-size:clamp(11.5px,3.3vw,13px);color:var(--muted);padding:13px 1px;min-width:0;flex:1 1 auto}
+html{overflow-x:clip}  
+nav.subnav{margin:-10px 92px 14px -4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 22px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 22px),transparent)}
+nav.subnav::-webkit-scrollbar{display:none}nav.subnav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 10px;box-sizing:border-box}nav.subnav:after{content:"";flex:none;width:12px}
+@media(hover:hover){nav.views a:hover{color:var(--fg)}summary:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}button.chip:hover:enabled,a.chip:hover,label.chip:hover,.btn:hover:enabled,details.more>summary:hover{box-shadow:inset 0 0 0 99px color-mix(in srgb,currentColor 7%,transparent)}details.more>summary:hover{text-decoration:none}}
+.maplibregl-canvas:focus-visible{outline-offset:-4px}
+nav.views{margin-top:-14px}nav.views a{display:flex;align-items:flex-end;box-sizing:border-box;min-height:44px;padding:0 0 5px}button.chip,label.chip,a.chip{min-height:44px;padding-top:0;padding-bottom:0;box-sizing:border-box}a.chip,label.chip{display:inline-flex;align-items:center}
+h1{font-size:30px}}
+.themebar{margin:0 0 8px;text-align:right}
+
+:root{--wear-g1:#0E0F12;--wear-g2:#14151A;--wear-g3:#24262C;--wear-g4:#2A2C33;--wear-g5:#30333B;--wear-g6:#3A3C44;--wear-g7:#45484F;--wear-g8:#3E4A5A;--wear-g9:#3B4A63;--wear-g10:#4C4F58;--wear-g11:#474B63;
+--wear-g12:#53565F;--wear-g13:#5C616B;--wear-g14:#59687C;--wear-g15:#6A6D75;--wear-g16:#6B7282;--wear-g17:#73788A;--wear-g18:#7A808C;--wear-g19:#8A8F9A;--wear-g20:#9AA0AC;--wear-g21:#C9CCD2;--wear-g22:#D6DAE0;
+--wear-brown:#6E3D12;--wear-rust:#B93512;--wear-red:#D8431A;--wear-orange:#F0641C;--wear-coral:#F2582A;--wear-amber:#F7A21B;--wear-honey:#F2A51E;--wear-lime:#D9E021;--wear-sky:#8FE0F0;--wear-straw:#FFE08A}
+
+svg [fill="var(--sport-bike)"]{stroke:var(--sport-bike-edge);stroke-width:.8}svg [stroke="var(--sport-bike)"]{stroke:var(--sport-bike-edge)}
+
+svg text:not([fill]){fill:var(--fig-ink)}svg[font-family] text{font-family:var(--sans)}
+
+*{box-sizing:border-box}h1,h2,h3,p{margin:0}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}[hidden]{display:none!important}
+body{--g:var(--poster-strength);--gi:var(--poster-strength-ink);max-width:1072px;margin:0 auto;padding:24px 16px;-webkit-tap-highlight-color:transparent}
+h1{font-size:clamp(34px,10vw,60px);margin:0 0 12px}h2{font-size:22px;margin:0 0 4px}
+.lo{color:var(--muted);font-size:14px}.cols{display:grid;gap:14px}.col{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-content:start;min-width:0}
+.btn{appearance:none;border:0;background:var(--surface);border-radius:14px;min-height:44px;padding:8px 14px;font-weight:600}
+.btn[aria-pressed=true]{background:var(--g);color:var(--gi)}.btn:disabled{opacity:.35;cursor:default}
+.man{position:relative;background:var(--g);color:var(--gi);border-radius:var(--r-card);overflow:hidden}
+.man{padding-bottom:58px;scroll-margin-top:12px}.chart,.wk{touch-action:pan-y pinch-zoom}
+.man canvas{display:block;width:100%;height:min(51vh,500px);touch-action:pan-y;cursor:pointer}.man:focus-within{box-shadow:0 0 0 3px var(--fg)}.man canvas:focus{outline:0}
+.man .nm{padding:16px 18px 0;min-height:78px;font:850 clamp(30px,9.4vw,46px)/1 var(--display);font-stretch:92%;letter-spacing:-.01em}
+.man .nm button{appearance:none;border:0;background:none;color:inherit;font:600 15px/1.2 var(--sans);min-height:44px;padding:0 12px 0 0;display:flex;align-items:center;gap:8px;letter-spacing:0}.man .nm button svg{width:26px;height:19px}.man .nm button path{fill:currentColor}
+.man .nm small{display:block;font:500 15px/1.3 var(--sans);letter-spacing:0;}
+.man .turn{position:absolute;right:12px;bottom:12px}.man .turn .btn{background:var(--gi);color:var(--paper)}
+.nw{white-space:nowrap}.fr{display:flex;gap:6px;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}.fr .btn{flex:none;font-size:14px;white-space:nowrap}
+.sheet{background:var(--surface);border-radius:var(--r-card);padding:18px}.sheet .fr{margin:10px -18px 0;padding:0 18px}.sheet .btn{background:var(--bg)}.sheet .btn[aria-pressed=true]{background:var(--g)}
+.lst{list-style:none;margin:8px 0 0;padding:0}.lst li{border-top:1px solid var(--line)}
+.lst button{appearance:none;border:0;background:none;width:100%;min-height:58px;padding:9px 0;text-align:left;display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:0 10px;align-items:baseline;align-content:center}
+.lst i,.lst .p{font:800 20px/1.1 var(--display);font-style:normal;font-stretch:84%}.lst i{color:var(--muted)}.lst b{font-weight:600}.lst small{grid-column:2;color:var(--muted);font-size:14px;line-height:1.3}.lst .p{text-align:right}
+.lst em{grid-column:2;justify-self:start;margin-top:5px;padding:2px 9px;border-radius:999px;background:var(--g);color:var(--gi);font:600 13px/1.35 var(--sans)}
+.go a{display:flex;align-items:center;min-height:48px;color:inherit;font-weight:600;text-decoration:none}.go a:after{content:"→";margin-left:auto;color:var(--muted)}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;}details p+p{margin-top:8px}
+.wk{display:flex;align-items:center;gap:4px;margin:0 -8px}.wk>div{flex:1;text-align:center}.wk .btn{background:none;min-width:52px;padding:6px}.wk svg{display:block;width:36px;height:26px}.wk path{fill:currentColor}
+.chart{display:grid;gap:18px;margin-top:14px}.cc{display:grid;grid-template-columns:repeat(6,1fr);gap:0 8px;align-items:end}
+.cc button{appearance:none;border:0;background:none;padding:0;text-align:center;min-width:0}.cc b{font:800 17px/1 var(--display);font-stretch:84%}.cc b small{display:block;font-size:12.5px;margin-top:2px}@media(max-width:640px){.cc span{font-stretch:86%}}
+.cc i{display:flex;align-items:flex-end;margin-top:3px;border-radius:6px 6px 0 0;background:color-mix(in srgb,var(--g) 30%,var(--surface));overflow:hidden}.cc i i{width:100%;margin:0;background:var(--g);border-radius:0}
+.cc span{display:block;border-top:2px solid var(--fg);padding-top:5px;font-size:12px;line-height:1.15;min-height:calc(2.3em + 7px);hyphens:manual}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin-top:8px}.key i{display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--g);margin-right:6px;vertical-align:-2px}.key i.t{background:color-mix(in srgb,var(--g) 30%,var(--surface))}
+.sh{padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:grid;gap:12px}.sh .btn{background:var(--bg)}.sh .btn[data-a=way][aria-pressed=true]{background:var(--g);color:var(--gi)}
+.art{height:300px;grid-template-rows:minmax(0,1fr);border-radius:14px;background:var(--g);color:var(--gi);display:grid;place-items:center;overflow:hidden}.art canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+
+.zm{position:absolute;left:10px;bottom:10px;display:flex;gap:6px}.zm button{appearance:none;border:0;min-width:44px;min-height:44px;padding:0;border-radius:14px;background:var(--gi);color:var(--paper);display:grid;place-items:center;font-weight:600;font-size:14px}.zm button[data-z=all]{padding:0 14px}.zm button:disabled{opacity:.45;cursor:default}.zm button[hidden]{display:none}
+
+.art[data-big]{box-sizing:content-box;padding-bottom:56px;height:264px}.zm{right:10px;pointer-events:none}.zm button{pointer-events:auto}.zm button[data-z=slow]{padding:0 14px;margin-left:auto}.zm button[aria-pressed=true]{background:var(--paper);color:var(--poster-strength-ink)}
+.art[data-big]{position:relative}
+.pts{list-style:none;margin:0;padding:0}.pts li{display:grid;grid-template-columns:1fr auto;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+@media (min-width:900px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.cols>.col:first-child{position:sticky;top:var(--stick,16px)}.man canvas{height:min(70vh,640px)}.fr{flex-wrap:wrap;overflow:visible}}
+
+.fr .btn{border-radius:999px}
+
+.sh .add{display:grid;gap:8px;text-align:center}.sh .add .btn{display:flex;align-items:center;justify-content:center;min-height:52px;background:var(--g);color:var(--gi);text-decoration:none}
+
+.blk button{grid-template-columns:minmax(0,1fr) auto}.blk small,.cat small{grid-column:1/-1}.cat button{grid-template-columns:minmax(0,1fr)}
+.find{width:100%;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--fg);font:500 16px/1.2 var(--sans);padding:8px 14px;margin-top:10px}
+.run{display:grid;gap:14px;max-width:560px;margin:0 auto}.run .seg{display:flex;gap:4px}.run .seg i{flex:1;height:6px;border-radius:3px;background:var(--line)}.run .seg i.on{background:var(--poster-strength)}
+.now{background:var(--poster-strength);color:var(--poster-strength-ink);border-radius:var(--r-card);padding:20px 18px;display:grid;gap:10px;min-height:300px;align-content:start}
+.now h2{font:850 clamp(28px,8.4vw,42px)/1.02 var(--display);font-stretch:92%;letter-spacing:-.01em;margin:0}.now p{font-weight:500}.now .do{font-size:20px;font-weight:700}
+.now .t{font:850 clamp(76px,25vw,120px)/.9 var(--display);font-stretch:84%;font-variant-numeric:tabular-nums}
+
+.run:has(.seg){min-height:min(calc(100dvh - 34px),860px);grid-template-rows:auto auto 1fr}#tl{min-height:1.5em}.run .go{position:sticky;bottom:0;z-index:1;background:var(--bg);padding:10px 0 calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}.run .go .btn{min-height:62px;font-size:18px}.run .ok{background:var(--fg);color:var(--bg)}
+.rh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px}@media (max-height:780px){.now{min-height:0}.now .art{height:22vh}.now h2{font-size:28px}.now .t{font-size:72px}}
+.txt{appearance:none;border:0;background:none;color:var(--muted);min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.now{overflow:hidden}.now .art{height:min(30vh,300px);margin:-20px -18px 0;background:none}.now .art canvas{-webkit-mask:linear-gradient(var(--fg) 93%,transparent);mask:linear-gradient(var(--fg) 93%,transparent)}.sheet h3{font-size:16px;margin:14px 0 4px}.line{border:2px solid var(--line)}
+body.full nav,body.full .corner{display:none!important}.two{display:flex;justify-content:center;gap:28px}.run>div:first-child p{margin-top:4px}
+@media (max-width:899px){.cols{grid-template-columns:minmax(0,1fr)}}
+.art.nofig{height:auto;padding:16px;font-weight:500}.art.nofig::after{content:"A rajz most nem tölthető le. Hálózattal újra megjelenik."}body.nofig .art,.art.nofig~.vary,.art.nofig~.shade,.art.nofig~p .mk,body.nofig .vary,body.nofig .shade{display:none}
+.vary{display:grid;gap:6px}.vary>div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center}.vary output{font-weight:700;font-variant-numeric:tabular-nums}.vary .btn{min-width:48px;padding:0;font-size:20px}
+.sh .fr{margin:10px -16px 0}.sheet .fr:has(>:nth-child(3):last-child) .btn{padding-inline:10px}
+
+nav.solo{display:flex;gap:6px;margin:0 0 18px}
+nav.solo>*{appearance:none;border:0;flex:0 1 auto;display:grid;place-items:center;min-height:46px;padding:4px 14px;border-radius:14px;background:none;color:var(--muted);font:600 15px/1.2 var(--sans);text-decoration:none;white-space:nowrap;cursor:pointer;position:relative}
+nav.solo>[aria-current]{background:var(--poster-strength);color:var(--poster-strength-ink)}
+nav.solo .due::after{content:"";position:absolute;top:5px;right:5px;width:10px;height:10px;border-radius:50%;background:var(--fg)}
+@media (max-width:640px){
+nav.solo{position:fixed;left:0;right:0;bottom:0;z-index:10;margin:0;gap:2px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:var(--surface);border-radius:var(--r-card) var(--r-card) 0 0;box-shadow:0 -1px 0 var(--line)}
+nav.solo>*{flex:1 1 auto;padding:4px 4px;font-size:clamp(12.5px,3.7vw,15px)}}
+#copy .sh{display:grid;gap:12px}#copy h2{margin:0}#copy .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}#copy [role=status]:empty{display:none}#copy .btn:not(.line){background:var(--poster-strength);color:var(--poster-strength-ink)}
+</style></head><body><nav class="solo" aria-label="Oldalak"><a href="index.html">Erőnapló</a><a href="muscles.html">Izmok</a><a href="moves.html" aria-current=page>Mozgástár</a><button type="button" data-copy>Mentés</button></nav><dialog id="copy" aria-label="Biztonsági mentés"></dialog><main id="app"></main><dialog id="dlg" aria-label="Részletek"></dialog><script>window.TIQ_MOVES={"moves":{"row_erg":{"hu":"Evezőergométer","en":"Rowing Machine","kind":"cardio","roles":["warmup","cooldown","cardio"],"measure":"time","sets":"1","lo":"3","hi":"10","unit":"min","params":{"damper":"4","stroke_rate_spm":"20"},"m":["quad","back"],"h":["glute","ham","biceps","core"],"how":"Előbb a láb tol, aztán a törzs dől hátra, végül a kar húz. Visszafelé fordított sorrendben.","also":"evezőgép; ergó; Concept2"},"ski_erg":{"hu":"Síergométer","en":"Ski Erg","kind":"cardio","roles":["warmup","cardio"],"measure":"time","sets":"1","lo":"3","hi":"10","unit":"min","params":{"damper":"4","stroke_rate_spm":""},"m":["back","triceps"],"h":["core","shoulder","glute"],"how":"Indulás magasan tartott karral, a húzást a törzs kezdi, a térd enyhén hajlik.","also":"SkiErg; sífutógép"},"elliptical":{"hu":"Elliptikus tréner","en":"Elliptical","kind":"cardio","roles":["warmup","cooldown","cardio","reentry"],"measure":"time","sets":"1","lo":"3","hi":"10","unit":"min","params":{"resistance_level":"","incline_pct":""},"m":["quad","glute"],"h":["ham","calf"],"how":"Egyenes testtartás, a teljes talp a pedálon marad.","also":"ellipszis; crosstrainer"},"stair_climb":{"hu":"Lépcsőzés","en":"Stair Climbing","kind":"cardio","roles":["warmup","cardio"],"measure":"time","sets":"1","lo":"2","hi":"10","unit":"min","m":["quad","glute"],"h":["calf","ham"],"how":"Lépés teljes talppal, a korlát csak az egyensúlyt segíti.","also":"lépcsőzőgép; stepper","axes":[{"n":"Hely","d":"","o":[{"v":"stairs","hu":"Lépcsőn","en":"Stairs","note":"","params":{}},{"v":"machine","hu":"Lépcsőzőgépen","en":"Stair Machine","note":"A fokozat gépenként mást jelent","params":{"resistance_level":""}}]}]},"air_bike":{"hu":"Air bike","en":"Air Bike","kind":"cardio","roles":["warmup","cardio"],"measure":"time","sets":"1","lo":"2","hi":"10","unit":"min","params":{"cadence_rpm":""},"m":["quad"],"h":["glute","shoulder","chest","back"],"how":"A kar és a láb együtt dolgozik, a légellenállás a tempóval nő.","also":"assault bike; légellenállásos kerékpár"},"jump_rope":{"hu":"Ugrókötelezés","en":"Jump Rope","kind":"cardio","roles":["warmup","cardio"],"measure":"time","sets":"1","lo":"1","hi":"5","unit":"min","m":["calf"],"h":["shin","quad","forearm"],"j":["ankle"],"needs":"ugrókötél","how":"Kis ugrások, a kötelet a csukló hajtja.","also":"kötelezés","axes":[{"n":"Ugrás","d":"","o":[{"v":"both","hu":"Páros lábbal","en":"Both Feet","note":"","params":{}},{"v":"alternate","hu":"Váltott lábbal","en":"Alternating","note":"Futáshoz közelebb","params":{}}]}]},"sled":{"hu":"Szánkó","en":"Sled","kind":"cardio","roles":["cardio"],"measure":"distance","sets":"4-8","lo":"10","hi":"30","unit":"m","params":{"sled_kg":""},"m":["quad","glute"],"h":["calf","core"],"needs":"szán és pálya","how":"Előredőlés egyenes háttal, haladás rövid lépésekkel.","also":"prowler; szántolás; szánhúzás","axes":[{"n":"Irány","d":"","o":[{"v":"push","hu":"Tolva","en":"Push","note":"","params":{}},{"v":"pull","hu":"Húzva","en":"Pull","note":"Több combhajlító és hát","params":{},"m":["ham","glute"],"h":["back","calf"]}]}]},"battle_rope":{"hu":"Battle rope","en":"Battle Rope","kind":"cardio","roles":["cardio"],"measure":"time","sets":"4-8","lo":"15","hi":"30","unit":"s","m":["shoulder"],"h":["core","forearm","back"],"needs":"vastag kötél","how":"Enyhén hajlított térd, feszes törzs, közben a kötél folyamatos mozgatása.","also":"kötélhullámoztatás; kötélcsapkodás"},"jog_in_place":{"hu":"Helyben futás","en":"Jog in Place","kind":"cardio","roles":["warmup"],"measure":"time","sets":"1","lo":"1","hi":"3","unit":"min","m":["calf","quad"],"h":["glute"],"how":"Kis lépések, laza váll, érkezés a lábfej elülső részére."},"jumping_jack":{"hu":"Terpesz-zár szökdelés","en":"Jumping Jack","kind":"cardio","roles":["warmup","cardio"],"measure":"time","sets":"1","lo":"30","hi":"60","unit":"s","m":["calf"],"h":["shoulder","adduct","glute"],"how":"Ugrás terpeszbe, közben a kar a fej fölé lendül, aztán vissza.","also":"jumping jack; pattogó terpesz"},"burpee":{"hu":"Burpee","en":"Burpee","kind":"cardio","roles":["cardio"],"measure":"reps","sets":"1-5","lo":"5","hi":"15","unit":"reps","m":["quad","chest"],"h":["shoulder","triceps","core"],"how":"Guggolás, kéztámasz, hátraugrás fekvőtámaszba, majd vissza, végül felugrás nyújtott karral.","also":"négyütemű fekvőtámasz"},"circuit":{"hu":"Köredzés","en":"Circuit","kind":"format","roles":["cardio"],"measure":"time","sets":"1","lo":"10","hi":"30","unit":"min","params":{"rounds":"3","work_s":"40","rest_s":"20"},"how":"Több gyakorlat egymás után, rövid pihenőkkel, körökben.","also":"HIIT; körözés"},"leg_swing":{"hu":"Láblendítés","en":"Leg Swing","kind":"mobility","roles":["warmup","mobility"],"measure":"reps_side","sets":"1","lo":"10","hi":"12","unit":"reps","m":["ham","glute"],"h":["adduct","quad"],"j":["hip"],"how":"Kapaszkodva a láb lendítése előre-hátra, aztán oldalra.","axes":[{"n":"Irány","d":"","o":[{"v":"front","hu":"Előre-hátra","en":"Front to Back","note":"Combhajlító és csípőhajlító","params":{}},{"v":"side","hu":"Oldalra","en":"Side to Side","note":"Combközelítő és farizom","params":{},"m":["adduct","glute"],"h":[]}]}]},"arm_circle":{"hu":"Karkörzés","en":"Arm Circle","kind":"mobility","roles":["warmup","mobility"],"measure":"reps","sets":"1","lo":"10","hi":"20","unit":"reps","m":["shoulder"],"h":["trap","cuff"],"j":["shoulder"],"how":"Nagy körök nyújtott karral, előre, aztán hátra."},"hip_hinge":{"hu":"Előredőlés csípőből","en":"Hip Hinge","kind":"mobility","roles":["warmup"],"measure":"reps","sets":"1","lo":"8","hi":"10","unit":"reps","m":["ham"],"h":["glute","back"],"j":["hip"],"how":"A csípő hátra mozog, a hát egyenes, a térd enyhén hajlik."},"scap_push_up":{"hu":"Fekvőtámasz lapockából","en":"Scapular Push-Up","kind":"mobility","roles":["warmup","reentry"],"measure":"reps","sets":"1-2","lo":"8","hi":"10","unit":"reps","h":["trap","shoulder","core"],"j":["shoulder"],"how":"Fekvőtámaszban a könyök nyújtva marad, csak a lapocka mozog.","also":"lapocka-fekvőtámasz"},"ankle_wall_mobility":{"hu":"Bokamozgatás falnál","en":"Wall Ankle Mobilisation","kind":"mobility","roles":["warmup","mobility","reentry"],"measure":"reps_side","sets":"1","lo":"8","hi":"10","unit":"reps","m":["calf"],"j":["ankle"],"needs":"fal","how":"A térd a fal felé mozog, a sarok lent marad. Csak fájdalommentesen.","also":"térd a falhoz"},"hip_circle":{"hu":"Csípőkörzés lépésben","en":"Walking Hip Circle","kind":"mobility","roles":["warmup"],"measure":"reps_side","sets":"1","lo":"6","hi":"8","unit":"reps","m":["glute","adduct"],"j":["hip"],"how":"Lépés közben térdemelés, majd a térd nagy körben kifelé mozog.","also":"kapunyitás"},"worlds_greatest":{"hu":"Kitörés törzsfordítással","en":"Lunge with Rotation","kind":"mobility","roles":["warmup","mobility"],"measure":"reps_side","sets":"1","lo":"4","hi":"6","unit":"reps","m":["quad","glute"],"h":["adduct","ham","back"],"j":["hip","t_spine"],"how":"Hosszú kitörésben kéztámasz, aztán a törzs és az egyik kar felfordítása.","also":"world's greatest stretch"},"inchworm":{"hu":"Araszolás","en":"Inchworm","kind":"mobility","roles":["warmup"],"measure":"reps","sets":"1","lo":"4","hi":"6","unit":"reps","m":["ham","core"],"h":["shoulder","calf"],"j":["hip","shoulder"],"how":"Állásból a kéz kilépked fekvőtámaszig, aztán a láb a kézhez.","also":"inchworm; kézzel kiséta"},"cat_cow":{"hu":"Macskahát","en":"Cat-Cow","kind":"mobility","roles":["warmup","mobility","reentry"],"measure":"reps","sets":"1","lo":"8","hi":"10","unit":"reps","m":["back","core"],"j":["t_spine","l_spine"],"how":"Négykézláb a hát lassú domborítása, aztán homorítása.","also":"macska-tehén"},"thoracic_rotation":{"hu":"Törzsfordítás négykézláb","en":"Quadruped Thoracic Rotation","kind":"mobility","roles":["warmup","mobility"],"measure":"reps_side","sets":"1","lo":"6","hi":"8","unit":"reps","m":["back"],"h":["core","rear"],"j":["t_spine"],"how":"Négykézláb az egyik kéz a tarkón, a könyök a plafon felé fordul.","also":"tű befűzése"},"open_book":{"hu":"Mellkasnyitás oldalfekvésben","en":"Open Book","kind":"mobility","roles":["mobility","cooldown"],"measure":"reps_side","sets":"1","lo":"6","hi":"8","unit":"reps","m":["chest","back"],"j":["t_spine","shoulder"],"how":"Oldalt fekve, hajlított térddel a felső kar átnyílik a másik oldalra.","also":"nyitott könyv"},"torso_twist":{"hu":"Törzsfordítás állva","en":"Standing Torso Twist","kind":"mobility","roles":["warmup"],"measure":"reps","sets":"1","lo":"10","hi":"20","unit":"reps","m":["core"],"h":["back"],"j":["t_spine"],"how":"Terpeszállás, a törzs fordítása laza karral jobbra-balra."},"deep_squat_hold":{"hu":"Mély guggolás tartása","en":"Deep Squat Hold","kind":"mobility","roles":["warmup","mobility"],"measure":"time","sets":"1-2","lo":"20","hi":"30","unit":"s","m":["adduct","glute"],"h":["calf","quad"],"j":["hip","ankle"],"how":"Tartás mély guggolásban, a sarok lent, a könyök kifelé tolja a térdet."},"knee_hug_walk":{"hu":"Térdátkarolás lépésben","en":"Walking Knee Hug","kind":"mobility","roles":["warmup"],"measure":"reps_side","sets":"1","lo":"5","hi":"8","unit":"reps","m":["glute"],"h":["ham"],"j":["hip"],"how":"Lépésenként a térd húzása a mellkashoz."},"quad_pull_walk":{"hu":"Sarokhúzás lépésben","en":"Walking Quad Pull","kind":"mobility","roles":["warmup"],"measure":"reps_side","sets":"1","lo":"5","hi":"8","unit":"reps","m":["quad"],"j":["hip","knee"],"how":"Lépésenként a sarok húzása a farizomhoz."},"toy_soldier":{"hu":"Nyújtott lábemelés lépésben","en":"Straight-Leg March","kind":"mobility","roles":["warmup"],"measure":"reps_side","sets":"1","lo":"6","hi":"10","unit":"reps","m":["ham"],"h":["glute","calf"],"j":["hip"],"how":"Lépésenként a nyújtott láb emelése előre, az ellentétes kéz felé.","also":"katonalépés"},"ankle_circle":{"hu":"Bokakörzés","en":"Ankle Circle","kind":"mobility","roles":["warmup","reentry"],"measure":"reps_side","sets":"1","lo":"8","hi":"10","unit":"reps","m":["calf","shin"],"j":["ankle"],"how":"Lassú, nagy körök mindkét irányba."},"wrist_circle":{"hu":"Csuklókörzés","en":"Wrist Circle","kind":"mobility","roles":["warmup"],"measure":"reps","sets":"1","lo":"8","hi":"10","unit":"reps","m":["forearm"],"j":["wrist"],"how":"Lassú körök mindkét irányba."},"neck_mobility":{"hu":"Nyakkörzés","en":"Neck Circles","kind":"mobility","roles":["warmup","mobility"],"measure":"reps","sets":"1","lo":"4","hi":"6","unit":"reps","m":["neck"],"h":["trap"],"j":["neck"],"how":"Lassú fejkörzés: egy kör az egyik irányba, egy vissza. Hátrafelé csak kis kitéréssel.","also":"fejkörzés nyakmozgatás"},"shoulder_pass_through":{"hu":"Vállátfordítás gumiszalaggal","en":"Band Pass-Through","kind":"mobility","roles":["warmup","mobility"],"measure":"reps","sets":"1","lo":"8","hi":"10","unit":"reps","m":["shoulder","chest"],"h":["cuff"],"j":["shoulder"],"needs":"gumiszalag vagy bot","how":"Széles fogással a szalag átvitele a fej fölött a hát mögé és vissza.","also":"vállátfordítás bottal"},"wall_slide":{"hu":"Karcsúsztatás falnál","en":"Wall Slide","kind":"mobility","roles":["warmup","reentry"],"measure":"reps","sets":"1-2","lo":"8","hi":"10","unit":"reps","m":["trap"],"h":["cuff","rear"],"j":["shoulder","t_spine"],"needs":"fal","how":"Háttal a falnak, az alkar a falon csúszik fel és le."},"scap_pull_up":{"hu":"Lapockahúzás függeszkedve","en":"Scapular Pull-Up","kind":"mobility","roles":["warmup"],"measure":"reps","sets":"1","lo":"5","hi":"8","unit":"reps","m":["trap","back"],"h":["forearm"],"j":["shoulder"],"needs":"húzódzkodórúd","how":"Függeszkedés nyújtott karral, csak a lapocka húzódik le."},"hip_90_90":{"hu":"Csípőfordítás ülve","en":"90/90 Hip Switch","kind":"mobility","roles":["mobility"],"measure":"reps_side","sets":"1","lo":"5","hi":"8","unit":"reps","m":["glute","adduct"],"j":["hip"],"how":"Ülés hajlított térddel, a két térd átfordítása egyik oldalról a másikra.","also":"90/90"},"arm_swing":{"hu":"Karlendítés keresztbe","en":"Cross-Body Arm Swing","kind":"mobility","roles":["warmup"],"measure":"reps","sets":"1","lo":"10","hi":"15","unit":"reps","m":["chest","rear"],"h":["shoulder"],"j":["shoulder"],"how":"A kar lendítése keresztbe a mellkas előtt, aztán nyitás."},"calf_stretch_wall":{"hu":"Vádli nyújtása falnál","en":"Wall Calf Stretch","kind":"stretch","roles":["cooldown","mobility"],"measure":"time_side","sets":"1-2","lo":"20","hi":"30","unit":"s","m":["calf"],"j":["ankle"],"needs":"fal","how":"Dőlés a fal felé, a hátsó láb sarka lent marad.","axes":[{"n":"Térd","d":"","o":[{"v":"straight","hu":"Nyújtott térddel","en":"Straight Knee","note":"A vádli felső része","params":{}},{"v":"bent","hu":"Hajlított térddel","en":"Bent Knee","note":"A vádli mély része","params":{}}]}]},"hamstring_stretch_supine":{"hu":"Combhajlító nyújtása háton fekve","en":"Supine Hamstring Stretch","kind":"stretch","roles":["cooldown","mobility"],"measure":"time_side","sets":"1-2","lo":"20","hi":"30","unit":"s","m":["ham"],"h":["calf"],"j":["hip","knee"],"how":"Háton fekve a nyújtott láb húzása a test felé, a combnál fogva."},"hip_flexor_stretch":{"hu":"Csípőhajlító nyújtása féltérdelésben","en":"Half-Kneeling Hip Flexor Stretch","kind":"stretch","roles":["cooldown","mobility"],"measure":"time_side","sets":"1-2","lo":"20","hi":"30","unit":"s","m":["quad"],"j":["hip"],"how":"Féltérdelésben a medence aláforgatása, aztán a csípő előretolása."},"quad_stretch":{"hu":"Combfeszítő nyújtása oldalfekvésben","en":"Side-Lying Quad Stretch","kind":"stretch","roles":["cooldown","mobility"],"measure":"time_side","sets":"1-2","lo":"20","hi":"30","unit":"s","m":["quad"],"j":["knee","hip"],"how":"A sarok húzása a farizomhoz, a két térd egymás mellett marad.","axes":[{"n":"Testhelyzet","d":"","o":[{"v":"side","hu":"Oldalfekvésben","en":"Side-Lying","note":"Stabilabb","params":{}},{"v":"standing","hu":"Állva","en":"Standing","note":"Egyensúlyt is igényel","params":{}}]}]},"glute_stretch_figure4":{"hu":"Farizom nyújtása háton fekve","en":"Figure-4 Stretch","kind":"stretch","roles":["cooldown","mobility"],"measure":"time_side","sets":"1-2","lo":"20","hi":"30","unit":"s","m":["glute"],"j":["hip"],"how":"Háton fekve az egyik boka a másik térden, a comb húzása a test felé.","also":"négyes ülés"},"adductor_stretch":{"hu":"Combközelítő nyújtása ülve","en":"Seated Adductor Stretch","kind":"stretch","roles":["cooldown","mobility"],"measure":"time","sets":"1-2","lo":"20","hi":"30","unit":"s","m":["adduct"],"j":["hip"],"how":"Ülés, a két talp összeér, a térd a talaj felé ereszkedik.","also":"pillangóülés"},"pec_stretch_doorway":{"hu":"Mellizom nyújtása ajtófélfánál","en":"Doorway Pec Stretch","kind":"stretch","roles":["cooldown","mobility"],"measure":"time_side","sets":"1-2","lo":"20","hi":"30","unit":"s","m":["chest"],"h":["shoulder"],"j":["shoulder"],"needs":"ajtófélfa vagy oszlop","how":"Az alkar a félfán, a mellkas lassan elfordul tőle."},"lat_stretch_kneeling":{"hu":"Széles hátizom nyújtása térdelve","en":"Kneeling Lat Stretch","kind":"stretch","roles":["cooldown","mobility"],"measure":"time","sets":"1-2","lo":"20","hi":"30","unit":"s","m":["back"],"h":["triceps"],"j":["shoulder","t_spine"],"how":"Térdelésből ülés a sarokra, a kar előrenyújtva a talajon.","also":"gyermekpóz"},"shoulder_cross_stretch":{"hu":"Hátsó váll nyújtása keresztben","en":"Cross-Body Shoulder Stretch","kind":"stretch","roles":["cooldown","mobility"],"measure":"time_side","sets":"1-2","lo":"20","hi":"30","unit":"s","m":["rear"],"h":["cuff"],"j":["shoulder"],"how":"A nyújtott kar áthúzása a mellkas előtt a másik kézzel."},"triceps_stretch":{"hu":"Tricepsz nyújtása fej fölött","en":"Overhead Triceps Stretch","kind":"stretch","roles":["cooldown","mobility"],"measure":"time_side","sets":"1-2","lo":"20","hi":"30","unit":"s","m":["triceps"],"h":["back"],"j":["shoulder"],"how":"Az egyik könyök a fej fölött, a másik kéz finoman húzza."},"forearm_stretch":{"hu":"Alkar nyújtása","en":"Forearm Stretch","kind":"stretch","roles":["cooldown","mobility"],"measure":"time_side","sets":"1-2","lo":"20","hi":"30","unit":"s","m":["forearm"],"j":["wrist"],"how":"Nyújtott kar mellett a kézfej húzása hátra, aztán lefelé is."},"neck_stretch":{"hu":"Nyak nyújtása oldalra","en":"Lateral Neck Stretch","kind":"stretch","roles":["cooldown","mobility"],"measure":"time_side","sets":"1-2","lo":"20","hi":"30","unit":"s","m":["neck"],"h":["trap"],"j":["neck"],"how":"A fej döntése oldalra, az ellenkező váll lent marad."},"abs_stretch_prone":{"hu":"Hasizom nyújtása hason fekve","en":"Prone Press-Up","kind":"stretch","roles":["cooldown","mobility"],"measure":"time","sets":"1-2","lo":"20","hi":"30","unit":"s","m":["core"],"j":["l_spine"],"how":"Hason fekve a felsőtest feltolása, a csípő lent marad.","also":"kobra"},"supine_twist":{"hu":"Törzscsavarás háton fekve","en":"Supine Twist","kind":"stretch","roles":["cooldown","mobility"],"measure":"time_side","sets":"1-2","lo":"20","hi":"30","unit":"s","m":["core","glute"],"h":["back"],"j":["l_spine","t_spine","hip"],"how":"Háton fekve a hajlított térd leengedése oldalra, a váll lent marad."},"shin_stretch_kneeling":{"hu":"Sípcsonti izom nyújtása térdelve","en":"Kneeling Shin Stretch","kind":"stretch","roles":["cooldown","mobility"],"measure":"time","sets":"1-2","lo":"20","hi":"30","unit":"s","m":["shin"],"h":["quad"],"j":["ankle"],"how":"Térdelés nyújtott lábfejjel, majd óvatos ülés a sarokra."},"soleus_stretch_wall":{"hu":"Mélyvádli nyújtása falnál","en":"Bent-Knee Wall Calf Stretch","kind":"stretch","roles":["cooldown","mobility"],"measure":"time_side","sets":"1-2","lo":"20","hi":"30","unit":"s","m":["calf"],"j":["ankle"],"needs":"fal","how":"Fal előtt a hátsó térd is hajlik, a sarok közben lent marad.","also":"hajlított térdű vádlinyújtás"},"foot_stretch_kneeling":{"hu":"Talp nyújtása térdelve","en":"Kneeling Toe Stretch","kind":"stretch","roles":["cooldown","mobility"],"measure":"time","sets":"1-2","lo":"20","hi":"30","unit":"s","m":["calf"],"j":["ankle"],"how":"Térdelés behajtott lábujjakkal, majd óvatos hátraülés a sarokra.","also":"talpi bőnye lábujjak"},"outer_hip_stretch":{"hu":"Külső csípő nyújtása állva","en":"Standing Crossed-Leg Hip Stretch","kind":"stretch","roles":["cooldown","mobility"],"measure":"time_side","sets":"1-2","lo":"20","hi":"30","unit":"s","m":["glute"],"h":["core"],"j":["hip"],"how":"A nyújtott láb keresztben hátul, a csípő kitolása oldalra, a törzs a másik oldalra hajlik."},"low_back_stretch":{"hu":"Derék nyújtása térdhúzással","en":"Double Knee-to-Chest Stretch","kind":"stretch","roles":["cooldown","mobility"],"measure":"time","sets":"1-2","lo":"20","hi":"30","unit":"s","m":["back"],"h":["glute"],"j":["l_spine","hip"],"how":"Háton fekve a két térd húzása a mellkashoz, a comb mögött fogva."},"side_bend_stretch":{"hu":"Oldaltörzs nyújtása állva","en":"Standing Side Bend","kind":"stretch","roles":["cooldown","mobility"],"measure":"time_side","sets":"1-2","lo":"20","hi":"30","unit":"s","m":["core"],"h":["back"],"j":["l_spine","t_spine"],"how":"Terpeszállás, az egyik kar felnyújtva, a törzs a másik oldalra hajlik.","also":"oldalhajlítás ferde has"},"upper_back_stretch":{"hu":"Felsőhát nyújtása állva","en":"Standing Upper Back Stretch","kind":"stretch","roles":["cooldown","mobility"],"measure":"time","sets":"1-2","lo":"20","hi":"30","unit":"s","m":["trap"],"h":["rear","back"],"j":["t_spine","shoulder"],"how":"Elöl összekulcsolt kéz előretolása, közben a felső hát domborítása.","also":"lapockaközi izmok"},"biceps_stretch_wall":{"hu":"Bicepsz nyújtása falnál","en":"Wall Biceps Stretch","kind":"stretch","roles":["cooldown","mobility"],"measure":"time_side","sets":"1-2","lo":"20","hi":"30","unit":"s","m":["biceps"],"h":["shoulder","chest"],"j":["shoulder"],"needs":"fal","how":"A tenyér hátul a falon, nyújtott karral, majd lassú elfordulás a faltól."},"side_shoulder_stretch":{"hu":"Oldalsó váll nyújtása hát mögött","en":"Behind-the-Back Shoulder Stretch","kind":"stretch","roles":["cooldown","mobility"],"measure":"time_side","sets":"1-2","lo":"20","hi":"30","unit":"s","m":["shoulder"],"h":["cuff"],"j":["shoulder"],"how":"A hát mögött az egyik csukló fogása és finom húzása a másik oldalra."},"neck_stretch_diagonal":{"hu":"Tarkó nyújtása ferdén","en":"Diagonal Neck Stretch","kind":"stretch","roles":["cooldown","mobility"],"measure":"time_side","sets":"1-2","lo":"20","hi":"30","unit":"s","m":["neck","trap"],"j":["neck"],"how":"A fej elfordítása, majd biccentés a hónalj felé, a kéz csak a súlyával segít.","also":"lapockaemelő"},"roll_calf":{"hu":"Vádlihengerezés","en":"Calf Roll","kind":"roll","roles":["warmup","cooldown","mobility"],"measure":"time_side","sets":"1","lo":"30","hi":"60","unit":"s","m":["calf"],"needs":"henger","how":"Lassú gördülés a bokától a térd alá, az érzékeny ponton rövid megállás.","also":"SMR"},"roll_quad":{"hu":"Combfeszítő-hengerezés","en":"Quad Roll","kind":"roll","roles":["warmup","cooldown","mobility"],"measure":"time_side","sets":"1","lo":"30","hi":"60","unit":"s","m":["quad"],"needs":"henger","how":"Alkartámaszban lassú gördülés a csípőtől a térd fölé.","also":"SMR"},"roll_ham":{"hu":"Combhajlító-hengerezés","en":"Hamstring Roll","kind":"roll","roles":["warmup","cooldown","mobility"],"measure":"time_side","sets":"1","lo":"30","hi":"60","unit":"s","m":["ham"],"needs":"henger","how":"Ülés a hengeren, lassú gördülés a térd felé.","also":"SMR"},"roll_glute":{"hu":"Farizomhengerezés","en":"Glute Roll","kind":"roll","roles":["warmup","cooldown","mobility"],"measure":"time_side","sets":"1","lo":"30","hi":"60","unit":"s","m":["glute"],"needs":"henger","how":"Ülés a hengeren az egyik oldalra dőlve, gördülés rövid mozdulatokkal.","also":"SMR"},"roll_outer_thigh":{"hu":"Külső comb hengerezése","en":"Outer Thigh Roll","kind":"roll","roles":["cooldown","mobility"],"measure":"time_side","sets":"1","lo":"30","hi":"60","unit":"s","m":["quad"],"h":["glute"],"needs":"henger","how":"Oldalt fekve lassú gördülés a csípőtől a térd fölé, a felső láb segít.","also":"IT-szalag"},"roll_upper_back":{"hu":"Felsőhát-hengerezés","en":"Upper Back Roll","kind":"roll","roles":["warmup","cooldown","mobility"],"measure":"time","sets":"1","lo":"30","hi":"60","unit":"s","m":["back","trap"],"j":["t_spine"],"needs":"henger","how":"A henger a lapockák alatt, a csípő a talajon, lassú gördülés felfelé.","also":"SMR"},"roll_lat":{"hu":"Széles hátizom hengerezése","en":"Lat Roll","kind":"roll","roles":["warmup","cooldown","mobility"],"measure":"time_side","sets":"1","lo":"30","hi":"60","unit":"s","m":["back"],"j":["shoulder"],"needs":"henger","how":"Oldalt fekve, a henger a hónalj alatt, gördülés rövid mozdulatokkal.","also":"SMR"},"roll_foot":{"hu":"Talpgörgetés labdával","en":"Foot Roll","kind":"roll","roles":["warmup","cooldown","mobility"],"measure":"time_side","sets":"1","lo":"30","hi":"60","unit":"s","h":["calf"],"j":["ankle"],"needs":"kis labda","how":"Állva vagy ülve a labda görgetése a saroktól a lábujjakig."},"short_foot":{"hu":"Talpboltozat-emelés","en":"Short Foot","kind":"control","roles":["reentry"],"measure":"reps_side","sets":"1-2","lo":"8","hi":"10","unit":"reps","m":["calf"],"h":["shin"],"j":["ankle"],"how":"Állva a nagylábujj tövének húzása a sarok felé, a lábujjak lazák maradnak.","also":"rövid láb"},"toe_walk":{"hu":"Lábujjhegyen járás","en":"Toe Walk","kind":"control","roles":["reentry","warmup"],"measure":"distance","sets":"1-2","lo":"10","hi":"20","unit":"m","m":["calf"],"j":["ankle"],"how":"Kis lépések lábujjhegyen, egyenes törzzsel."},"heel_walk":{"hu":"Sarkon járás","en":"Heel Walk","kind":"control","roles":["reentry","warmup"],"measure":"distance","sets":"1-2","lo":"10","hi":"20","unit":"m","m":["shin"],"j":["ankle"],"how":"Kis lépések sarkon, a lábfej végig felhúzva."},"band_ankle_eversion":{"hu":"Lábfej kifelé fordítása gumiszalaggal","en":"Band Ankle Eversion","kind":"control","roles":["reentry"],"measure":"reps_side","sets":"1-2","lo":"10","hi":"15","unit":"reps","m":["shin"],"h":["calf"],"j":["ankle"],"needs":"gumiszalag","how":"Ülve a lábfej fordítása kifelé a szalag ellenében, lassan vissza."},"band_ankle_inversion":{"hu":"Lábfej befelé fordítása gumiszalaggal","en":"Band Ankle Inversion","kind":"control","roles":["reentry"],"measure":"reps_side","sets":"1-2","lo":"10","hi":"15","unit":"reps","m":["calf"],"h":["shin"],"j":["ankle"],"needs":"gumiszalag","how":"Ülve a lábfej fordítása befelé a szalag ellenében, lassan vissza."},"clamshell":{"hu":"Kagyló oldalfekvésben","en":"Clamshell","kind":"control","roles":["reentry","warmup"],"measure":"reps_side","sets":"1-2","lo":"10","hi":"15","unit":"reps","m":["glute"],"j":["hip"],"how":"Oldalt fekve, hajlított térddel a felső térd nyitása, a medence nem fordul.","also":"kagylónyitás"},"hip_hike":{"hu":"Medencebillentés lépcsőn","en":"Hip Hike","kind":"control","roles":["reentry"],"measure":"reps_side","sets":"1-2","lo":"8","hi":"12","unit":"reps","m":["glute"],"h":["core"],"j":["hip"],"needs":"lépcső vagy doboz","how":"Egy lábon a lépcső szélén a medence másik oldalának leengedése, majd megemelése."},"bodyweight_squat":{"hu":"Guggolás","en":"Squat (Dumbbell or Bodyweight)","kind":"strength","roles":["warmup"],"measure":"reps","sets":"1","lo":"8","hi":"10","unit":"reps","how":"Vállszéles terpesz, lábfej kissé kifelé, kar a test mellett. Guggolás, amíg a comb vízszintes, közben a kar előreemelése, majd felállás.","m":["quad"],"h":["glute","adduct"],"also":"Guggolás rúd nélkül; saját testsúlyos guggolás; guggolás kézisúlyzóval"},"bodyweight_lunge":{"hu":"Kitörés","en":"Lunge","kind":"strength","roles":["warmup"],"measure":"reps","sets":"1","lo":"5","hi":"6","unit":"reps","side":1,"how":"Egyenes állás, csípőszéles terpesz, a kar lazán a test mellett. Előrelépés, mindkét térd hajlítása, amíg a hátsó majdnem a padlóhoz ér, majd visszatolás állásba.","m":["quad"],"h":["glute","adduct"]},"bodyweight_lunge/walking":{"hu":"Kitörés, sétálva","en":"Lunge","kind":"strength","roles":["warmup"],"measure":"reps","sets":"1","lo":"5","hi":"8","unit":"reps","side":1,"how":"Egyenes állás, csípőszéles terpesz, a kar lazán a test mellett. Előrelépés, mindkét térd hajlítása, amíg a hátsó majdnem a padlóhoz ér, majd visszatolás állásba.","m":["quad"],"h":["glute","adduct"]},"bodyweight_lunge/side":{"hu":"Kitörés, oldalra","en":"Lunge","kind":"strength","roles":["warmup","mobility"],"measure":"reps","sets":"1","lo":"5","hi":"6","unit":"reps","side":1,"how":"Egyenes állás, csípőszéles terpesz, a kar lazán a test mellett. Előrelépés, mindkét térd hajlítása, amíg a hátsó majdnem a padlóhoz ér, majd visszatolás állásba.","m":["quad"],"h":["glute","adduct"]},"push_up/hands_up":{"hu":"Fekvőtámasz, kéz emelve","en":"Push Up (Weighted)","kind":"strength","roles":["warmup"],"measure":"reps","sets":"1","lo":"5","hi":"8","unit":"reps","how":"Vállszéles tenyértámasz, egyenes test a fejtől a sarokig. A mellkas leengedése majdnem a padlóig, majd feltolás, amíg a könyök kinyúlik.","m":["chest"],"h":["shoulder","triceps"]},"band_pull_apart":{"hu":"Gumiszalag-széthúzás","en":"Band Pullaparts","kind":"strength","roles":["warmup","reentry"],"measure":"reps","sets":"1-2","lo":"12","hi":"15","unit":"reps","how":"Szalag vállmagasságban a test előtt, nyújtott kar, vállszéles fogás. A szalag széthúzása, amíg a kar oldalra nyílik, és a szalag a mellkashoz ér, majd lassú visszaengedés.","m":["rear"],"h":["trap"],"needs":"gumiszalag (zárt hurok)","also":"Szalagszéthúzás"},"band_external_rotation":{"hu":"Külső rotáció gumiszalaggal","en":"External Rotation (Band)","kind":"strength","roles":["warmup","reentry"],"measure":"reps","sets":"1-2","lo":"10","hi":"12","unit":"reps","side":1,"how":"A szalag könyökmagasságban rögzítve, állás oldalt mellette, fogás a távolabbi kézzel. Az alkar vízszintes mozgatása kifelé derékszögű könyökkel, majd fékezett visszavezetés a has elé.","m":["cuff"],"needs":"gumiszalag (zárt hurok) és rögzítési pont","also":"Kifelé forgatás szalaggal"},"band_internal_rotation":{"hu":"Belső rotáció gumiszalaggal","en":"Internal Rotation (Band)","kind":"strength","roles":["reentry"],"measure":"reps","sets":"1-2","lo":"10","hi":"12","unit":"reps","side":1,"how":"Állás oldalt a könyökmagasságban rögzített szalag mellett, fogás a közelebbi kézzel. Az alkar befelé fordítása derékszögű könyökkel a hasig, majd fékezett visszaengedés.","m":["cuff"],"h":["chest","back"],"needs":"gumiszalag (zárt hurok) és rögzítési pont","also":"Befelé forgatás szalaggal"},"band_face_pull":{"hu":"Face pull gumiszalaggal","en":"Face Pull (Band)","kind":"strength","roles":["warmup"],"measure":"reps","sets":"1","lo":"12","hi":"15","unit":"reps","how":"A szalag arcmagasságban rögzítve, kétkezes fogás, hátralépve, amíg megfeszül. A szalag húzása a homlokhoz oldalra nyitott könyökkel, a kéz a fül mellé ér, majd lassú visszaengedés.","m":["rear"],"h":["trap"],"needs":"gumiszalag (zárt hurok) és rögzítési pont","also":"Arcra húzás szalaggal"},"dead_hang":{"hu":"Függeszkedés","en":"Dead Hang","kind":"strength","roles":["warmup","mobility","cooldown"],"measure":"time","sets":"1-2","lo":"15","hi":"30","unit":"s","how":"Vállszéles, felső fogás a rúdon, a láb elemelve a padlótól. Függés nyújtott karral, nyugodt légzéssel, ameddig a fogás biztosan tart.","m":["forearm"],"h":["back"],"needs":"húzódzkodórúd","also":"Függés rúdon; passzív függés; lógás"},"reverse_snow_angel":{"hu":"Fordított hóangyal","en":"Reverse Snow Angel","kind":"strength","roles":["warmup","reentry"],"measure":"reps","sets":"1-2","lo":"8","hi":"10","unit":"reps","how":"Hason fekvés, kar nyújtva a csípő mellett, a kéz elemelve a padlótól. A kar a padló fölött nagy ívben a fej fölé, majd ugyanazon az íven vissza a csípőhöz.","m":["rear"],"h":["trap"]},"superman":{"hu":"Superman","en":"Superman","kind":"strength","roles":["reentry"],"measure":"reps","sets":"1-2","lo":"8","hi":"10","unit":"reps","how":"Hason fekvés, kar a fej fölé nyújtva, láb is nyújtva. A kar, a mellkas és a láb egyidejű elemelése a padlótól, majd lassú visszaereszkedés.","m":["back"],"h":["glute"],"also":"Superman gyakorlat; szupertörzs"},"glute_bridge":{"hu":"Farizomhíd","en":"Glute Bridge","kind":"strength","roles":["warmup","reentry"],"measure":"reps","sets":"1-2","lo":"10","hi":"12","unit":"reps","how":"Hanyatt fekvés, felhúzott térd, talp csípőszélesen a farizom közelében. Csípőemelés, amíg a váll, a csípő és a térd egy vonalba kerül, majd leereszkedés.","m":["glute"],"h":["ham"],"also":"csípőhíd; csípőemelés fekve"},"side_lying_hip_abduction":{"hu":"Lábemelés oldalfekvésben","en":"Side-Lying Hip Abduction","kind":"strength","roles":["warmup","reentry"],"measure":"reps","sets":"1-2","lo":"10","hi":"12","unit":"reps","side":1,"how":"Oldalfekvés, alsó láb hajlítva, felső láb nyújtva. A felső láb emelése előrenéző lábfejjel, majd lassú visszaengedés vízszintesig.","m":["glute"],"also":"oldalsó lábemelés; combtávolítás oldalfekvésben"},"band_lateral_walk":{"hu":"Oldallépés gumiszalaggal","en":"Lateral Band Walk","kind":"strength","roles":["warmup","reentry"],"measure":"reps","sets":"1-2","lo":"8","hi":"10","unit":"reps","side":1,"how":"Szalag a boka fölött, csípőszéles terpesz, kissé hajlított térd. Lépés oldalra a szalag megfeszítésével, majd a másik láb lassú utánalépése csípőszéles terpeszig.","m":["glute"],"needs":"gumiszalag (zárt hurok)","also":"oldalazás gumiszalaggal; oldalsó séta szalaggal"},"bird_dog":{"hu":"Bird dog","en":"Bird Dog","kind":"strength","roles":["warmup","reentry"],"measure":"reps","sets":"1-2","lo":"6","hi":"8","unit":"reps","side":1,"how":"Négykézláb helyzet, kéz a váll, térd a csípő alatt. Az egyik kar és az ellentétes láb egyidejű kinyújtása a törzs vonaláig, majd visszahúzás.","m":["back"],"h":["glute","core"],"also":"madár-kutya"},"dead_bug":{"hu":"Dead bug","en":"Dead Bug","kind":"strength","roles":["warmup","reentry"],"measure":"reps","sets":"1-2","lo":"6","hi":"8","unit":"reps","side":1,"how":"Hanyatt fekvés, kar felfelé nyújtva, csípő és térd derékszögben. Az egyik kar és az ellentétes láb egyidejű leengedése a padló fölé, majd visszahúzás és oldalváltás.","m":["core"],"also":"döglött bogár; holtbogár"},"plank":{"hu":"Plank","en":"Plank","kind":"strength","roles":["reentry"],"measure":"time","sets":"1-2","lo":"20","hi":"40","unit":"s","how":"Támasz az alkaron és a lábujjakon, a könyök a váll alatt. A has és a farizom feszítése, a test megtartása egy vonalban a fejtől a sarokig.","m":["core"],"also":"alkartámasz; hídtartás; deszka"},"side_plank/knees":{"hu":"Oldalsó plank, térdről","en":"Side Plank","kind":"strength","roles":["reentry"],"measure":"time","sets":"1-2","lo":"15","hi":"30","unit":"s","side":1,"how":"Oldalfekvés alkartámaszban, könyök a váll alatt, a két láb egymáson. Csípőemelés egyenes testig, majd megtartás egyenletes légzéssel.","m":["core"],"also":"oldaltámasz; oldalsó alkartámasz; oldalsó hídtartás"},"side_plank":{"hu":"Oldalsó plank","en":"Side Plank","kind":"strength","roles":["reentry"],"measure":"time","sets":"1-2","lo":"20","hi":"30","unit":"s","side":1,"how":"Oldalfekvés alkartámaszban, könyök a váll alatt, a két láb egymáson. Csípőemelés egyenes testig, majd megtartás egyenletes légzéssel.","m":["core"],"also":"oldaltámasz; oldalsó alkartámasz; oldalsó hídtartás"},"copenhagen_plank":{"hu":"Koppenhágai plank","en":"Copenhagen Plank","kind":"strength","roles":["reentry"],"measure":"time","sets":"1-2","lo":"10","hi":"20","unit":"s","side":1,"how":"Oldaltámasz az alkaron, felső boka a padon, alsó láb a pad alatt. Csípőemelés egyenes testig, az alsó láb alulról a padhoz szorítva, majd a helyzet megtartása.","m":["adduct"],"h":["core"],"needs":"pad","also":"Copenhagen adductor gyakorlat"},"single_leg_balance":{"hu":"Egylábas egyensúlyozás","en":"Single Leg Balance","kind":"strength","roles":["warmup","reentry"],"measure":"time","sets":"1-2","lo":"20","hi":"30","unit":"s","side":1,"how":"Állás egy lábon, a másik térd elöl megemelve, kar oldaltartásban. Mozdulatlan állás az álló lábon, a tekintet egy ponton.","m":["calf"],"h":["glute","shin"],"also":"egy lábon állás"},"single_leg_calf_raise/both":{"hu":"Vádliemelés, két láb","en":"Standing Calf Raise (Bodyweight)","kind":"strength","roles":["reentry"],"measure":"reps","sets":"1-2","lo":"10","hi":"15","unit":"reps","how":"Állás egy lábon, a talp eleje a lépcső szélén, kapaszkodva. A sarok süllyesztése a lépcső szintje alá, majd emelkedés lábujjhegyre a lehető legmagasabbra.","m":["calf"],"also":"vádliemelés állva; lábujjhegyre emelkedés"},"single_leg_calf_raise":{"hu":"Vádliemelés","en":"Standing Calf Raise (Bodyweight)","kind":"strength","roles":["reentry"],"measure":"reps","sets":"1-2","lo":"8","hi":"12","unit":"reps","side":1,"how":"Állás egy lábon, a talp eleje a lépcső szélén, kapaszkodva. A sarok süllyesztése a lépcső szintje alá, majd emelkedés lábujjhegyre a lehető legmagasabbra.","m":["calf"],"also":"vádliemelés állva; lábujjhegyre emelkedés"},"bent_knee_calf_raise":{"hu":"Vádliemelés hajlított térddel","en":"Bent Knee Calf Raise","kind":"strength","roles":["reentry"],"measure":"reps","sets":"1-2","lo":"8","hi":"12","unit":"reps","side":1,"how":"Állás egy lábon a lépcső szélén, hajlított térddel, kapaszkodva. A sarok leengedése, majd emelkedés lábujjhegyre végig hajlítva maradó térddel.","m":["calf"],"also":"hajlított térdes vádliemelés"},"tibialis_raise":{"hu":"Lábfejemelés falnál","en":"Tibialis Raise","kind":"strength","roles":["reentry"],"measure":"reps","sets":"1-2","lo":"10","hi":"15","unit":"reps","how":"Hát és medence a falnak támasztva, sarok egy lépésnyire a faltól. A lábfej felhúzása, ameddig lehet, a sarok a padlón marad, majd lassú leengedés.","m":["shin"],"also":"sípcsontizom-emelés"},"lateral_step_down":{"hu":"Oldalra lelépés dobozról","en":"Lateral Step Down","kind":"strength","roles":["reentry"],"measure":"reps","sets":"1-2","lo":"6","hi":"8","unit":"reps","side":1,"how":"Állás egy lábon a doboz szélén, a másik láb mellette a levegőben. A támaszkodó térd hajlítása, amíg a másik láb finoman a padlóhoz ér, majd kinyújtás egyenes állásig.","m":["quad"],"h":["glute","adduct"],"needs":"alacsony doboz vagy lépcső","also":"oldalsó lelépés"},"step_up":{"hu":"Fellépés padra","en":"Step Up (Dumbbell)","kind":"strength","roles":["reentry"],"measure":"reps","sets":"1-2","lo":"6","hi":"10","unit":"reps","side":1,"how":"Állás a pad előtt, az egyik talp teljes felülettel a padon. A fenti talp a padot nyomja, felállás nyújtott csípőig, majd fékezett ereszkedés a padlóra.","m":["quad"],"h":["glute","adduct"],"needs":"pad vagy lépcső","also":"fellépés dobogóra"},"wall_sit":{"hu":"Falnál ülés","en":"Wall Sit","kind":"strength","roles":["reentry"],"measure":"time","sets":"1-2","lo":"20","hi":"40","unit":"s","how":"Hát a falnak támasztva, talp csípőszélesen, egy lépésnyire a faltól. Lecsúszás, amíg a comb vízszintes és a térd a boka fölött van, majd a helyzet megtartása.","m":["quad"],"h":["glute"],"also":"fali ülés"},"pogo_jump":{"hu":"Bokaugrás","en":"Pogo Jumps","kind":"strength","roles":["warmup"],"measure":"reps","sets":"1-2","lo":"10","hi":"20","unit":"reps","how":"Egyenes állás, szűk terpesz, csak kissé hajlított térd. Szökdelés a talp elején, bokából, minden érkezés után azonnali újabb ugrással.","m":["calf"],"also":"bokaszökdelés"},"squat_jump":{"hu":"Felugrás guggolásból","en":"Jump Squat","kind":"strength","roles":["warmup"],"measure":"reps","sets":"1","lo":"3","hi":"5","unit":"reps","how":"Vállszéles terpesz, guggoló helyzet, hátralendített kar. Felugrás nyújtott testtel, a kar fellendítésével, majd puha visszaérkezés guggolásba.","m":["quad"],"h":["glute","calf"],"also":"ugró guggolás"},"mountain_climber":{"hu":"Hegymászó","en":"Mountain Climber","kind":"strength","roles":["warmup","cardio"],"measure":"time","sets":"1-3","lo":"20","hi":"30","unit":"s","how":"Tenyértámasz nyújtott karral, váll a csukló fölött, egyenes test. Az egyik térd húzása a mellkas felé, majd lendületes lábcsere.","m":["core"],"also":"hegymászás"},"kettlebell_swing":{"hu":"Kettlebell-lendítés","en":"Kettlebell Swing","kind":"strength","roles":["cardio"],"measure":"reps","sets":"3-6","lo":"10","hi":"20","unit":"reps","side":1,"how":"Vállszélesnél kicsit nagyobb terpesz, a kettlebell két kézzel fogva. Lendítés hátra a két comb között, majd erős csípőnyújtás, a súly vállmagasságig emelkedik.","m":["glute"],"h":["ham","back"]},"run/treadmill":{"hu":"Futás futópadon","en":"Treadmill","kind":"cardio","roles":["train","warmup","cooldown","cardio"],"measure":"time","sets":"1","lo":"5","hi":"15","unit":"min","m":["quad","calf"],"h":["glute","ham","shin","core"],"how":"Kezdés laza, beszélgetős tempóban.","also":"kocogás; futópad","params":{"incline_pct":"1","speed_kmh":""}},"walk/treadmill":{"hu":"Séta futópadon","en":"Treadmill","kind":"cardio","roles":["warmup","cooldown","cardio","reentry"],"measure":"time","sets":"1","lo":"3","hi":"10","unit":"min","m":["calf","glute"],"h":["quad","ham"],"how":"Tempós séta, amely mellett a beszéd még folyamatos.","also":"gyaloglás; emelkedős séta","params":{"incline_pct":"0","speed_kmh":""}},"bike/gym":{"hu":"Kerékpározás szobakerékpáron","en":"Stationary Bike","kind":"cardio","roles":["train","warmup","cooldown","cardio"],"measure":"time","sets":"1","lo":"5","hi":"15","unit":"min","params":{"cadence_rpm":"","resistance_level":""},"m":["quad"],"h":["glute","ham","calf"],"how":"Kezdés könnyű áttétellel, egyenletes fordulattal.","also":"bicikli; görgő; szobabicikli; Zwift"}},"blocks":{"ws_full_gym":{"hu":"Bemelegítés: egész test","role":"warmup","for":["squat"],"place":"gym","min":6,"note":"Könnyű mozgásnak a kerékpár vagy az evezőgép is megfelel.","items":[{"id":"run/treadmill","hu":"Futás, futópadon","how":"Kezdés laza, beszélgetős tempóban.","dose":"2 perc","n":1,"side":0,"s":120},{"id":"leg_swing","hu":"Láblendítés","how":"Kapaszkodva a láb lendítése előre-hátra, aztán oldalra.","dose":"10 + 10 ismétlés, oldalanként","n":1,"side":1},{"id":"bodyweight_squat","hu":"Guggolás","how":"Guggolás, amíg a comb vízszintes, közben a kar előreemelése, majd felállás.","dose":"10 ismétlés","n":1,"side":0},{"id":"ankle_wall_mobility","hu":"Bokamozgatás falnál","how":"A térd a fal felé mozog, a sarok lent marad. Csak fájdalommentesen.","dose":"8 ismétlés, oldalanként","n":1,"side":1},{"id":"band_pull_apart","hu":"Gumiszalag-széthúzás","how":"A szalag széthúzása, amíg a kar oldalra nyílik, és a szalag a mellkashoz ér, majd lassú visszaengedés.","dose":"15 ismétlés","n":1,"side":0},{"id":"scap_push_up","hu":"Fekvőtámasz lapockából","how":"Fekvőtámaszban a könyök nyújtva marad, csak a lapocka mozog.","dose":"8 ismétlés","n":1,"side":0}]},"ws_upper_gym":{"hu":"Bemelegítés: felsőtest","role":"warmup","for":["hinge"],"place":"gym","min":6,"note":"Könnyű mozgásnak a futópad vagy a kerékpár is megfelel.","items":[{"id":"row_erg","hu":"Evezőergométer","how":"Előbb a láb tol, aztán a törzs dől hátra, végül a kar húz. Visszafelé fordított sorrendben.","dose":"2 perc","n":1,"side":0,"s":120},{"id":"arm_circle","hu":"Karkörzés","how":"Nagy körök nyújtott karral, előre, aztán hátra.","dose":"10 + 10 ismétlés","n":1,"side":0},{"id":"band_pull_apart","hu":"Gumiszalag-széthúzás","how":"A szalag széthúzása, amíg a kar oldalra nyílik, és a szalag a mellkashoz ér, majd lassú visszaengedés.","dose":"15 ismétlés","n":1,"side":0},{"id":"band_external_rotation","hu":"Külső rotáció gumiszalaggal","how":"Az alkar vízszintes mozgatása kifelé derékszögű könyökkel, majd fékezett visszavezetés a has elé.","dose":"10 ismétlés, oldalanként","n":1,"side":1},{"id":"scap_push_up","hu":"Fekvőtámasz lapockából","how":"Fekvőtámaszban a könyök nyújtva marad, csak a lapocka mozog.","dose":"10 ismétlés","n":1,"side":0},{"id":"hip_hinge","hu":"Előredőlés csípőből","how":"A csípő hátra mozog, a hát egyenes, a térd enyhén hajlik.","dose":"8 ismétlés","n":1,"side":0},{"id":"bodyweight_lunge","hu":"Kitörés","how":"Előrelépés, mindkét térd hajlítása, amíg a hátsó majdnem a padlóhoz ér, majd visszatolás állásba.","dose":"5 ismétlés, oldalanként","n":1,"side":1}]},"ws_short_gym":{"hu":"Bemelegítés: rövid erőedzés","role":"warmup","for":["short"],"place":"gym","min":4,"note":"","items":[{"id":"bike/gym","hu":"Kerékpározás, szobakerékpáron","how":"Kezdés könnyű áttétellel, egyenletes fordulattal.","dose":"2 perc","n":1,"side":0,"s":120},{"id":"bodyweight_squat","hu":"Guggolás","how":"Guggolás, amíg a comb vízszintes, közben a kar előreemelése, majd felállás.","dose":"8 ismétlés","n":1,"side":0},{"id":"hip_hinge","hu":"Előredőlés csípőből","how":"A csípő hátra mozog, a hát egyenes, a térd enyhén hajlik.","dose":"8 ismétlés","n":1,"side":0},{"id":"arm_circle","hu":"Karkörzés","how":"Nagy körök nyújtott karral, előre, aztán hátra.","dose":"10 + 10 ismétlés","n":1,"side":0},{"id":"scap_push_up","hu":"Fekvőtámasz lapockából","how":"Fekvőtámaszban a könyök nyújtva marad, csak a lapocka mozog.","dose":"8 ismétlés","n":1,"side":0}]},"ws_full_bw":{"hu":"Bemelegítés: egész test eszköz nélkül","role":"warmup","for":["squat"],"place":"bw","min":6,"note":"","items":[{"id":"jog_in_place","hu":"Helyben futás","how":"Kis lépések, laza váll, érkezés a lábfej elülső részére.","dose":"2 perc","n":1,"side":0,"s":120},{"id":"leg_swing","hu":"Láblendítés","how":"Kapaszkodva a láb lendítése előre-hátra, aztán oldalra.","dose":"10 + 10 ismétlés, oldalanként","n":1,"side":1},{"id":"bodyweight_squat","hu":"Guggolás","how":"Guggolás, amíg a comb vízszintes, közben a kar előreemelése, majd felállás.","dose":"10 ismétlés","n":1,"side":0},{"id":"ankle_wall_mobility","hu":"Bokamozgatás falnál","how":"A térd a fal felé mozog, a sarok lent marad. Csak fájdalommentesen.","dose":"8 ismétlés, oldalanként","n":1,"side":1},{"id":"arm_circle","hu":"Karkörzés","how":"Nagy körök nyújtott karral, előre, aztán hátra.","dose":"10 + 10 ismétlés","n":1,"side":0},{"id":"scap_push_up","hu":"Fekvőtámasz lapockából","how":"Fekvőtámaszban a könyök nyújtva marad, csak a lapocka mozog.","dose":"8 ismétlés","n":1,"side":0}]},"ws_upper_bw":{"hu":"Bemelegítés: felsőtest eszköz nélkül","role":"warmup","for":["hinge"],"place":"bw","min":6,"note":"","items":[{"id":"jumping_jack","hu":"Terpesz-zár szökdelés","how":"Ugrás terpeszbe, közben a kar a fej fölé lendül, aztán vissza.","dose":"1 perc","n":1,"side":0,"s":60},{"id":"jog_in_place","hu":"Helyben futás","how":"Kis lépések, laza váll, érkezés a lábfej elülső részére.","dose":"1 perc","n":1,"side":0,"s":60},{"id":"arm_circle","hu":"Karkörzés","how":"Nagy körök nyújtott karral, előre, aztán hátra.","dose":"10 + 10 ismétlés","n":1,"side":0},{"id":"wall_slide","hu":"Karcsúsztatás falnál","how":"Háttal a falnak, az alkar a falon csúszik fel és le.","dose":"10 ismétlés","n":1,"side":0},{"id":"scap_push_up","hu":"Fekvőtámasz lapockából","how":"Fekvőtámaszban a könyök nyújtva marad, csak a lapocka mozog.","dose":"10 ismétlés","n":1,"side":0},{"id":"inchworm","hu":"Araszolás","how":"Állásból a kéz kilépked fekvőtámaszig, aztán a láb a kézhez.","dose":"5 ismétlés","n":1,"side":0},{"id":"hip_hinge","hu":"Előredőlés csípőből","how":"A csípő hátra mozog, a hát egyenes, a térd enyhén hajlik.","dose":"8 ismétlés","n":1,"side":0},{"id":"bodyweight_lunge","hu":"Kitörés","how":"Előrelépés, mindkét térd hajlítása, amíg a hátsó majdnem a padlóhoz ér, majd visszatolás állásba.","dose":"5 ismétlés, oldalanként","n":1,"side":1}]},"cs_strength":{"hu":"Levezetés erőedzés után","role":"cooldown","for":["strength"],"place":"any","min":5,"note":"Elhagyható. Nyújtás ott, ahol nagyobb mozgástartomány a cél.","items":[{"id":"walk/treadmill","hu":"Séta futópadon","how":"Tempós séta, amely mellett a beszéd még folyamatos.","dose":"2 perc","n":1,"side":0,"s":120},{"id":"hip_flexor_stretch","hu":"Csípőhajlító nyújtása féltérdelésben","how":"Féltérdelésben a medence aláforgatása, aztán a csípő előretolása.","dose":"30 mp, oldalanként","n":1,"side":1,"s":30},{"id":"pec_stretch_doorway","hu":"Mellizom nyújtása ajtófélfánál","how":"Az alkar a félfán, a mellkas lassan elfordul tőle.","dose":"30 mp, oldalanként","n":1,"side":1,"s":30},{"id":"calf_stretch_wall","hu":"Vádli nyújtása falnál","how":"Dőlés a fal felé, a hátsó láb sarka lent marad.","dose":"30 mp, oldalanként","n":1,"side":1,"s":30}]},"st_runner":{"hu":"Nyújtás alsótestre","role":"cooldown","for":[],"place":"any","min":5,"note":"","items":[{"id":"calf_stretch_wall","hu":"Vádli nyújtása falnál","how":"Dőlés a fal felé, a hátsó láb sarka lent marad.","dose":"30 mp, oldalanként","n":1,"side":1,"s":30},{"id":"calf_stretch_wall/bent","hu":"Vádli nyújtása falnál, hajlított térddel","how":"Dőlés a fal felé, a hátsó láb sarka lent marad.","dose":"30 mp, oldalanként","n":1,"side":1,"s":30},{"id":"hip_flexor_stretch","hu":"Csípőhajlító nyújtása féltérdelésben","how":"Féltérdelésben a medence aláforgatása, aztán a csípő előretolása.","dose":"30 mp, oldalanként","n":1,"side":1,"s":30},{"id":"hamstring_stretch_supine","hu":"Combhajlító nyújtása háton fekve","how":"Háton fekve a nyújtott láb húzása a test felé, a combnál fogva.","dose":"30 mp, oldalanként","n":1,"side":1,"s":30},{"id":"glute_stretch_figure4","hu":"Farizom nyújtása háton fekve","how":"Háton fekve az egyik boka a másik térden, a comb húzása a test felé.","dose":"30 mp, oldalanként","n":1,"side":1,"s":30}]},"st_upper":{"hu":"Nyújtás felsőtestre","role":"cooldown","for":[],"place":"any","min":4,"note":"","items":[{"id":"pec_stretch_doorway","hu":"Mellizom nyújtása ajtófélfánál","how":"Az alkar a félfán, a mellkas lassan elfordul tőle.","dose":"30 mp, oldalanként","n":1,"side":1,"s":30},{"id":"lat_stretch_kneeling","hu":"Széles hátizom nyújtása térdelve","how":"Térdelésből ülés a sarokra, a kar előrenyújtva a talajon.","dose":"2 × 30 mp","n":2,"side":0,"s":30},{"id":"shoulder_cross_stretch","hu":"Hátsó váll nyújtása keresztben","how":"A nyújtott kar áthúzása a mellkas előtt a másik kézzel.","dose":"30 mp, oldalanként","n":1,"side":1,"s":30},{"id":"triceps_stretch","hu":"Tricepsz nyújtása fej fölött","how":"Az egyik könyök a fej fölött, a másik kéz finoman húzza.","dose":"30 mp, oldalanként","n":1,"side":1,"s":30}]},"w_any_bw":{"hu":"Bemelegítés bárhol","role":"warmup","for":["any"],"place":"bw","min":5,"note":"","items":[{"id":"jog_in_place","hu":"Helyben futás","how":"Kis lépések, laza váll, érkezés a lábfej elülső részére.","dose":"1 perc","n":1,"side":0,"s":60},{"id":"jumping_jack","hu":"Terpesz-zár szökdelés","how":"Ugrás terpeszbe, közben a kar a fej fölé lendül, aztán vissza.","dose":"30 mp","n":1,"side":0,"s":30},{"id":"leg_swing","hu":"Láblendítés","how":"Kapaszkodva a láb lendítése előre-hátra, aztán oldalra.","dose":"10 + 10 ismétlés, oldalanként","n":1,"side":1},{"id":"bodyweight_squat","hu":"Guggolás","how":"Guggolás, amíg a comb vízszintes, közben a kar előreemelése, majd felállás.","dose":"10 ismétlés","n":1,"side":0},{"id":"inchworm","hu":"Araszolás","how":"Állásból a kéz kilépked fekvőtámaszig, aztán a láb a kézhez.","dose":"5 ismétlés","n":1,"side":0},{"id":"arm_circle","hu":"Karkörzés","how":"Nagy körök nyújtott karral, előre, aztán hátra.","dose":"10 + 10 ismétlés","n":1,"side":0},{"id":"worlds_greatest","hu":"Kitörés törzsfordítással","how":"Hosszú kitörésben kéztámasz, aztán a törzs és az egyik kar felfordítása.","dose":"4 ismétlés, oldalanként","n":1,"side":1}]},"c_any_bw":{"hu":"Levezetés bárhol","role":"cooldown","for":["any"],"place":"bw","min":5,"note":"Elhagyható.","items":[{"id":"walk/treadmill","hu":"Séta futópadon","how":"Tempós séta, amely mellett a beszéd még folyamatos.","dose":"2 perc","n":1,"side":0,"s":120},{"id":"calf_stretch_wall","hu":"Vádli nyújtása falnál","how":"Dőlés a fal felé, a hátsó láb sarka lent marad.","dose":"30 mp, oldalanként","n":1,"side":1,"s":30},{"id":"hip_flexor_stretch","hu":"Csípőhajlító nyújtása féltérdelésben","how":"Féltérdelésben a medence aláforgatása, aztán a csípő előretolása.","dose":"30 mp, oldalanként","n":1,"side":1,"s":30},{"id":"glute_stretch_figure4","hu":"Farizom nyújtása háton fekve","how":"Háton fekve az egyik boka a másik térden, a comb húzása a test felé.","dose":"30 mp, oldalanként","n":1,"side":1,"s":30}]},"mob_10":{"hu":"Átmozgatás, 10 perc","role":"mobility","for":[],"place":"bw","min":10,"note":"","items":[{"id":"cat_cow","hu":"Macskahát","how":"Négykézláb a hát lassú domborítása, aztán homorítása.","dose":"8 ismétlés","n":1,"side":0},{"id":"thoracic_rotation","hu":"Törzsfordítás négykézláb","how":"Négykézláb az egyik kéz a tarkón, a könyök a plafon felé fordul.","dose":"6 ismétlés, oldalanként","n":1,"side":1},{"id":"worlds_greatest","hu":"Kitörés törzsfordítással","how":"Hosszú kitörésben kéztámasz, aztán a törzs és az egyik kar felfordítása.","dose":"5 ismétlés, oldalanként","n":1,"side":1},{"id":"hip_90_90","hu":"Csípőfordítás ülve","how":"Ülés hajlított térddel, a két térd átfordítása egyik oldalról a másikra.","dose":"6 ismétlés, oldalanként","n":1,"side":1},{"id":"deep_squat_hold","hu":"Mély guggolás tartása","how":"Tartás mély guggolásban, a sarok lent, a könyök kifelé tolja a térdet.","dose":"2 × 30 mp","n":2,"side":0,"s":30},{"id":"ankle_wall_mobility","hu":"Bokamozgatás falnál","how":"A térd a fal felé mozog, a sarok lent marad. Csak fájdalommentesen.","dose":"10 ismétlés, oldalanként","n":1,"side":1},{"id":"wall_slide","hu":"Karcsúsztatás falnál","how":"Háttal a falnak, az alkar a falon csúszik fel és le.","dose":"10 ismétlés","n":1,"side":0}]},"re_lower":{"hu":"Újrakezdés: láb és boka","role":"reentry","for":[],"place":"bw","min":9,"note":"Csak fájdalommentesen. Sérülésnél vagy tartós panasznál orvos vagy gyógytornász dönt.","items":[{"id":"single_leg_balance","hu":"Egylábas egyensúlyozás","how":"Mozdulatlan állás az álló lábon, a tekintet egy ponton.","dose":"2 × 30 mp, oldalanként","n":2,"side":1,"s":30},{"id":"single_leg_calf_raise/both","hu":"Vádliemelés, két láb","how":"A sarok süllyesztése a lépcső szintje alá, majd emelkedés lábujjhegyre a lehető legmagasabbra.","dose":"2 × 12 ismétlés","n":2,"side":0},{"id":"tibialis_raise","hu":"Lábfejemelés falnál","how":"A lábfej felhúzása, ameddig lehet, a sarok a padlón marad, majd lassú leengedés.","dose":"2 × 12 ismétlés","n":2,"side":0},{"id":"glute_bridge","hu":"Farizomhíd","how":"Csípőemelés, amíg a váll, a csípő és a térd egy vonalba kerül, majd leereszkedés.","dose":"2 × 12 ismétlés","n":2,"side":0},{"id":"side_lying_hip_abduction","hu":"Lábemelés oldalfekvésben","how":"A felső láb emelése előrenéző lábfejjel, majd lassú visszaengedés vízszintesig.","dose":"2 × 10 ismétlés, oldalanként","n":2,"side":1},{"id":"short_foot","hu":"Talpboltozat-emelés","how":"Állva a nagylábujj tövének húzása a sarok felé, a lábujjak lazák maradnak.","dose":"2 × 8 ismétlés, oldalanként","n":2,"side":1}]},"re_upper":{"hu":"Újrakezdés: váll és törzs","role":"reentry","for":[],"place":"bw","min":8,"note":"Csak fájdalommentesen. Sérülésnél vagy tartós panasznál orvos vagy gyógytornász dönt.","items":[{"id":"band_external_rotation","hu":"Külső rotáció gumiszalaggal","how":"Az alkar vízszintes mozgatása kifelé derékszögű könyökkel, majd fékezett visszavezetés a has elé.","dose":"2 × 12 ismétlés, oldalanként","n":2,"side":1},{"id":"band_pull_apart","hu":"Gumiszalag-széthúzás","how":"A szalag széthúzása, amíg a kar oldalra nyílik, és a szalag a mellkashoz ér, majd lassú visszaengedés.","dose":"2 × 15 ismétlés","n":2,"side":0},{"id":"scap_push_up","hu":"Fekvőtámasz lapockából","how":"Fekvőtámaszban a könyök nyújtva marad, csak a lapocka mozog.","dose":"2 × 10 ismétlés","n":2,"side":0},{"id":"wall_slide","hu":"Karcsúsztatás falnál","how":"Háttal a falnak, az alkar a falon csúszik fel és le.","dose":"2 × 10 ismétlés","n":2,"side":0},{"id":"dead_bug","hu":"Dead bug","how":"Az egyik kar és az ellentétes láb egyidejű leengedése a padló fölé, majd visszahúzás és oldalváltás.","dose":"2 × 6 ismétlés, oldalanként","n":2,"side":1},{"id":"bird_dog","hu":"Bird dog","how":"Az egyik kar és az ellentétes láb egyidejű kinyújtása a törzs vonaláig, majd visszahúzás.","dose":"2 × 6 ismétlés, oldalanként","n":2,"side":1},{"id":"side_plank/knees","hu":"Oldalsó plank, térdről","how":"Csípőemelés egyenes testig, majd megtartás egyenletes légzéssel.","dose":"2 × 20 mp, oldalanként","n":2,"side":1,"s":20}]},"roll_pre":{"hu":"Hengerezés edzés előtt","role":"warmup","for":[],"place":"any","min":3,"note":"Elhagyható kiegészítés.","items":[{"id":"roll_calf","hu":"Vádlihengerezés","how":"Lassú gördülés a bokától a térd alá, az érzékeny ponton rövid megállás.","dose":"30–45 mp, oldalanként","n":1,"side":1,"s":45},{"id":"roll_quad","hu":"Combfeszítő-hengerezés","how":"Alkartámaszban lassú gördülés a csípőtől a térd fölé.","dose":"30–45 mp, oldalanként","n":1,"side":1,"s":45},{"id":"roll_upper_back","hu":"Felsőhát-hengerezés","how":"A henger a lapockák alatt, a csípő a talajon, lassú gördülés felfelé.","dose":"45 mp","n":1,"side":0,"s":45}]}},"kinds":{"cardio":"Kardió","mobility":"Átmozgatás","stretch":"Nyújtás","roll":"Hengerezés","control":"Egyensúly és kontroll","format":"Edzésforma","strength":"Erőgyakorlat"},"roles":{"train":"Kardióedzés","warmup":"Bemelegítés","cooldown":"Levezetés","cardio":"Önálló kardió","mobility":"Átmozgatás","reentry":"Újrakezdés"},"units":{"min":"perc","s":"mp","m":"m","reps":"ismétlés"},"joints":{"ankle":"boka","knee":"térd","hip":"csípő","t_spine":"háti gerinc","l_spine":"derék","shoulder":"váll","wrist":"csukló","neck":"nyak"},"params":{"speed_kmh":["sebesség","km/h"],"incline_pct":["emelkedő","%"],"resistance_level":["fokozat",""],"cadence_rpm":["fordulat","/perc"],"stroke_rate_spm":["csapásszám","/perc"],"damper":["légellenállás-állás",""],"pool_m":["medence","m"],"sled_kg":["szánkó súlya","kg"],"rounds":["kör",""],"work_s":["munka","mp"],"rest_s":["pihenő","mp"]},"muscles":{"chest":"mell","back":"hát","trap":"csuklyásizom","shoulder":"váll","rear":"hátsó váll","cuff":"vállforgatók","biceps":"bicepsz","triceps":"tricepsz","forearm":"alkar","core":"törzs","neck":"nyak","quad":"combfeszítő","ham":"combhajlító","glute":"farizom","adduct":"combközelítő","calf":"vádli","shin":"sípcsonti izom"},"figures":"figures.js?v=74f80da3bd4f","packs":{"land":"figures-land.js?v=693f1540d02f","head":"figures-head.js?v=33b3dd35509a","run":"figures-run.js?v=eee2748a033e","bike":"figures-bike.js?v=787ad4f8550a","gym":"figures-gym.js?v=c26db983ef17"},"live":{"run/treadmill":["land","run"],"walk/treadmill":["land","run"],"bike/gym":["land","head","bike"],"row_erg":["gym"],"elliptical":["gym"],"stair_climb":["gym"],"air_bike":["gym"],"ski_erg":["gym"],"jump_rope":["gym"],"battle_rope":["gym"],"sled":["gym"]},"vary":{},"ids":["abs_stretch_prone","adductor_stretch","air_bike","ankle_circle","ankle_wall_mobility","arm_circle","arm_swing","band_ankle_eversion","band_ankle_inversion","band_external_rotation","band_face_pull","band_internal_rotation","band_lateral_walk","band_pull_apart","battle_rope","bent_knee_calf_raise","biceps_stretch_wall","bike/gym","bird_dog","bodyweight_lunge","bodyweight_lunge/reverse","bodyweight_lunge/side","bodyweight_lunge/static","bodyweight_lunge/walking","bodyweight_squat","burpee","calf_stretch_wall","calf_stretch_wall/bent","cat_cow","clamshell","copenhagen_plank","dead_bug","dead_hang","deep_squat_hold","elliptical","foot_stretch_kneeling","forearm_stretch","glute_bridge","glute_bridge/single","glute_stretch_figure4","hamstring_stretch_supine","heel_walk","hip_90_90","hip_circle","hip_flexor_stretch","hip_hike","hip_hinge","inchworm","jog_in_place","jump_rope","jumping_jack","kettlebell_swing","kettlebell_swing/single","knee_hug_walk","lat_stretch_kneeling","lateral_step_down","leg_swing","leg_swing/side","low_back_stretch","mountain_climber","neck_mobility","neck_stretch","neck_stretch_diagonal","open_book","outer_hip_stretch","pec_stretch_doorway","plank","plank/long","pogo_jump","quad_pull_walk","quad_stretch","quad_stretch/standing","reverse_snow_angel","roll_calf","roll_foot","roll_glute","roll_ham","roll_lat","roll_outer_thigh","roll_quad","roll_upper_back","row_erg","run/treadmill","scap_pull_up","scap_push_up","shin_stretch_kneeling","short_foot","shoulder_cross_stretch","shoulder_pass_through","side_bend_stretch","side_lying_hip_abduction","side_plank","side_plank/knees","side_shoulder_stretch","single_leg_balance","single_leg_calf_raise","single_leg_calf_raise/both","ski_erg","sled","soleus_stretch_wall","squat_jump","stair_climb","step_up","superman","supine_twist","thoracic_rotation","tibialis_raise","toe_walk","torso_twist","toy_soldier","triceps_stretch","upper_back_stretch","walk/treadmill","wall_sit","wall_slide","worlds_greatest","wrist_circle"]}</script><script> 
+const figNow = new Map(), figCode = src => { if (!figNow.has(src)) figNow.set(src, figGet(src).finally(() => figNow.delete(src))); return figNow.get(src); };   
+async function figGet(src) {   
+  let c = null, r = null; try { c = await caches.open("solo-figures"); r = await c.match(src); } catch { }
+  if (!r) { r = await fetch(src); if (!r.ok) throw new Error(r.status); if (c) try { await c.put(src, r.clone()); for (const k of await c.keys()) if (!k.url.endsWith(src) && new URL(k.url).pathname.endsWith("/" + src.split("?")[0])) await c.delete(k); } catch { } }
+  return r.text();
+}
+</script><script>
+
+window.TIQ_MOVE = (() => {
+  const on = () => { let s = null; try { s = localStorage.getItem("solo-motion"); } catch (e) {   } return !document.hidden && (s ? s === "on" : !matchMedia("(prefers-reduced-motion:reduce)").matches); };
+  const EASE = "cubic-bezier(.2,.7,.2,1)", ease = u => 1 - Math.pow(1 - u, 3), mix = (a, b, u) => a + (b - a) * u;
+  const NUM = /-?\d+(?:\.\d+)?/g, SHOWN = /\d[\d\s\u00a0\u202f]*(?:,\d+)?/;
+  const arc = q => {
+    const [x, y, R, r, a, b0] = q, b = Math.max(a, Math.min(b0, a + 6.2826)), big = b - a > Math.PI ? 1 : 0, at = (k, w) => `${(x + k * Math.sin(w)).toFixed(2)} ${(y - k * Math.cos(w)).toFixed(2)}`;
+    return `M${at(R, a)}A${R} ${R} 0 ${big} 1 ${at(R, b)}L${at(r, b)}A${r} ${r} 0 ${big} 0 ${at(r, a)}Z`;
+  };
+  const shown = s => { const h = /(\d+):(\d\d)/.exec(s); if (h) return { v: +h[1] * 60 + +h[2], nd: 0, m: h[0], hm: true }; const m = SHOWN.exec(s); return m ? { v: +m[0].replace(/\s/g, "").replace(",", "."), nd: (m[0].split(",")[1] || "").length, m: m[0] } : null; };
+  const ATTRS = ["x", "y", "width", "height", "cx", "cy", "r", "x1", "x2", "y1", "y2", "font-size", "stroke-width"];
+  function track(el, old) {  
+    const run = [], end = [], set = (n, f) => { const last = el.getAttribute(n); run.push(u => el.setAttribute(n, f(u))); end.push(() => el.setAttribute(n, last)); };
+    if (el.dataset.arc) {
+      const b = el.dataset.arc.split(" ").map(Number), a = old && old.dataset.arc ? (old._arc || old.dataset.arc.split(" ").map(Number)) : [...b.slice(0, 5), b[4]];
+      set("d", u => { el._arc = b.map((v, i) => mix(a[i], v, u)); return arc(el._arc); }); end.push(() => { el._arc = null; });
+    } else if (old) {
+      for (const n of ATTRS) { const a = parseFloat(old.getAttribute(n)), b = parseFloat(el.getAttribute(n)); if (isFinite(a) && isFinite(b) && a !== b) set(n, u => mix(a, b, u).toFixed(2)); }
+      const p = old.getAttribute("d"), q = el.getAttribute("d");
+      if (p && q && p !== q) { if (p.replace(NUM, "") === q.replace(NUM, "")) { const a = p.match(NUM).map(Number), b = q.match(NUM).map(Number); set("d", u => { let i = 0; return q.replace(NUM, () => { const v = mix(a[i], b[i], u).toFixed(1); i++; return v; }); }); } else fade(el); }
+      if (el.dataset.num != null) {
+        const s = el.textContent, b = shown(s), a = shown(old.textContent);
+        if (a && b && a.v !== b.v) { run.push(u => { const w = mix(a.v, b.v, u), r = Math.round(w); el.textContent = s.replace(b.m, b.hm ? `${Math.floor(r / 60)}:${String(r % 60).padStart(2, "0")}` : w.toLocaleString("hu-HU", { useGrouping: "always", minimumFractionDigits: b.nd, maximumFractionDigits: b.nd })); }); end.push(() => { el.textContent = s; }); }
+      }
+    }
+    return { run, end };
+  }
+  const fade = (el, d = 160) => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, delay: d, fill: "backwards" });
+  const snap = root => { const m = new Map(); root.querySelectorAll("[data-k]").forEach(e => m.set(e.dataset.k, e)); return m; };
+  function morph(root, old, ms = 620) {
+    if (!old || !old.size || !on()) return;
+    const run = [], end = [], seen = new Set();
+    root.querySelectorAll("[data-k]").forEach(el => {
+      const o = old.get(el.dataset.k); seen.add(el.dataset.k); if (o === el) return;
+      const t = track(el, o); run.push(...t.run); end.push(...t.end); if (!o && !el.dataset.arc) fade(el);
+    });
+    old.forEach((o, k) => {  
+      const s = o.ownerSVGElement, to = !seen.has(k) && s && s.dataset.m && !o.closest("clipPath") && root.querySelector(`svg[data-m="${s.dataset.m}"]`); if (!to) return;
+      const c = o.cloneNode(true); c.removeAttribute("data-k"); to.appendChild(c); c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, fill: "forwards" }).finished.then(() => c.remove(), () => c.remove());
+    });
+    if (!run.length) return;
+    let t0 = null, done = false; const stop = () => { if (done) return; done = true; end.forEach(f => f()); };
+    const step = now => { if (done) return; if (!root.isConnected) return; if (t0 === null) t0 = now; const u = (now - t0) / ms; if (u >= 1) { stop(); return; } const w = ease(Math.max(0, u)); run.forEach(f => f(w)); requestAnimationFrame(step); };
+    run.forEach(f => f(0)); requestAnimationFrame(step); setTimeout(stop, ms + 400);  
+  }
+  function enter(els, dir) {
+    if (!on()) return;
+    [...els].forEach((el, i) => el.animate([{ opacity: 0, transform: dir ? `translateX(${dir * 32}px)` : "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: 340, delay: Math.min(i * 24, 200), easing: EASE, fill: "backwards" }));
+  }
+  
+  
+  function hold(el) {
+    const y0 = el.getBoundingClientRect().top; let off = false; const quit = () => { off = true; };
+    return (ms, to = y0) => {
+      const put = u => { const d = el.getBoundingClientRect().top - (y0 + (to - y0) * u); if (Math.abs(d) > .5) scrollBy({ top: d, behavior: "instant" }); };
+      if (!ms || !on()) { put(1); return; }
+      addEventListener("wheel", quit, { passive: true, once: true }); addEventListener("touchstart", quit, { passive: true, once: true });
+      const t = performance.now(), go = now => { if (off || !el.isConnected) return; const u = Math.min(1, Math.max(0, (now - t) / ms)); put(1 - (1 - u) ** 3); if (u < 1) requestAnimationFrame(go); else { removeEventListener("wheel", quit); removeEventListener("touchstart", quit); } };
+      requestAnimationFrame(go);
+    };
+  }
+  function swap(box, dir, draw) {
+    box.querySelectorAll(":scope > .mv-ghost").forEach(g => g.remove()); if (box._mv) box._mv();
+    if (!dir || !on() || !box.children.length) { draw(); return; }
+    const first = box.firstElementChild, top = first.getBoundingClientRect().top - box.getBoundingClientRect().top, h0 = box.offsetHeight, ghost = document.createElement("div");
+    ghost.className = "mv-ghost"; ghost.setAttribute("aria-hidden", "true"); ghost.inert = true; ghost.append(...box.childNodes);
+    
+    draw();
+    const h1 = box.offsetHeight, fresh = [...box.children]; box.classList.add("mv"); box.append(ghost);
+    ghost.style.top = `${top - (first.getBoundingClientRect().top - box.getBoundingClientRect().top)}px`;
+    const o = { duration: 420, easing: EASE }, runs = fresh.map(e => e.animate([{ transform: `translateX(${dir * 100}%)` }, { transform: "none" }], o));
+    runs.push(ghost.animate([{ transform: "none" }, { transform: `translateX(${-dir * 100}%)` }], { ...o, fill: "forwards" }), box.animate([{ height: h0 + "px" }, { height: h1 + "px" }], o));
+    const end = () => { box._mv = null; runs.forEach(a => a.cancel()); ghost.remove(); box.classList.remove("mv"); }; box._mv = end;
+    const mine = end; setTimeout(() => { if (box._mv === mine) end(); }, 430);
+  }
+  
+  const ORDER = ["index", "weekly", "year", "plan", "links", "clothes", "strength", "muscles", "moves", "activities", "heatmap", "load", "nutrition", "body", "days", "environment", "control", "data_status", "glossary"];
+  const place = u => { const p = new URL(u).pathname; return p.includes("/activities/") ? "one" : ORDER.indexOf((p.split("/").pop() || "index.html").replace(".html", "")); };
+  
+  
+  const TAB = { plan: 1, links: 1, clothes: 1, activities: 1, heatmap: 1, load: 1, strength: 1, muscles: 1, moves: 1, nutrition: 2, body: 2, control: 3, data_status: 3, glossary: 3 };
+  const root = document.documentElement, sib = (a, b) => { const x = TAB[ORDER[a]], y = TAB[ORDER[b]]; return !!x && x === y && a !== b; };
+  addEventListener("pageswap", e => {
+    const v = e.viewTransition, to = v && e.activation && e.activation.entry && e.activation.entry.url; if (!to || !on()) return;
+    if (sib(place(location.href), place(to)) && scrollY < 160) root.dataset.vt = "sib"; v.finished.finally(() => { delete root.dataset.vt; });
+  });
+  addEventListener("pageshow", () => { if (!root._vt) delete root.dataset.vt; });
+  addEventListener("pagereveal", e => {
+    const v = e.viewTransition; if (!v) { delete root.dataset.vt; return; } if (!on()) { v.skipTransition(); return; }
+    const n = window.navigation && navigation.activation, f = n && n.from && n.from.url; if (!f || !v.types) return;
+    const a = place(f), b = place(location.href);
+    if (sib(a, b)) { if (scrollY < 160) { root._vt = true; root.dataset.vt = "sib"; v.finished.finally(() => { root._vt = false; delete root.dataset.vt; }); } v.types.add("sib"); return; }
+    v.types.add(b === "one" ? (a === "one" ? "same" : "deep") : a === "one" ? "up" : a < 0 || b < 0 || a === b ? "same" : b > a ? "fwd" : "back");
+  });
+  
+  function theme(change) {
+    if (!on() || !document.startViewTransition) { change(); return; }
+    root.classList.add("mv-theme"); document.startViewTransition(change).finished.finally(() => root.classList.remove("mv-theme"));
+  }
+  
+  
+  const ZONE = { index: "#day", weekly: ".weeknav,.wk1", plan: ".weeknav,.pweek", nutrition: "main", days: "[data-pager]", muscles: ".chart,.wk", environment: "[data-pager]", one: ".astep,.act-b" }[ORDER[place(location.href)] || place(location.href)];
+  const PREV = '#prev,[data-step="-1"],[data-act="-1"],[aria-label="előző nap"]', NEXT = '#next,[data-step="1"],[data-act="1"],[aria-label="következő nap"]';
+  
+  const step = (next, el) => { const p = el && el.closest && el.closest("[data-pager]"), b = [...(p || document).querySelectorAll(next ? NEXT : PREV)].find(e => e.offsetWidth); if (b && !b.disabled) b.click(); return !!b; };
+  let t0 = null;
+  if (ZONE) {
+    addEventListener("DOMContentLoaded", () => document.querySelectorAll(ZONE).forEach(e => { e.style.touchAction = "pan-y pinch-zoom"; }));
+    addEventListener("touchstart", e => {
+      const p = e.touches[0], el = e.target; t0 = null;
+      if (e.touches.length > 1 || !el.closest || !el.closest(ZONE) || el.closest("input,select,textarea,[contenteditable]") || p.clientX < 24 || p.clientX > innerWidth - 24) return;
+      const s = el.closest(".tlscroll,.tablewrap,.wide"), room = s ? s.scrollWidth - s.clientWidth : 0;
+      t0 = { x: p.clientX, y: p.clientY, t: e.timeStamp, back: !s || s.scrollLeft < 2, fwd: !s || s.scrollLeft > room - 2 };
+    }, { passive: true });
+    addEventListener("touchcancel", () => { t0 = null; }, { passive: true });
+    addEventListener("touchend", e => {
+      const a = t0, p = e.changedTouches[0]; t0 = null; if (!a || e.touches.length) return;
+      const dx = p.clientX - a.x, dy = Math.abs(p.clientY - a.y); if (Math.abs(dx) < 55 || dy > Math.abs(dx) * .5 || e.timeStamp - a.t > 700 || !(dx < 0 ? a.fwd : a.back)) return;
+      step(dx < 0, e.target);
+    }, { passive: true });
+    
+    addEventListener("keydown", e => {
+      const right = e.key === "ArrowRight", el = e.target;
+      if (!right && e.key !== "ArrowLeft" || e.repeat || e.defaultPrevented || e.ctrlKey || e.altKey || e.shiftKey || e.metaKey) return;
+      if (el.closest && el.closest("input,select,textarea,[contenteditable],[role=dialog]")) return;
+      const d = document.querySelector("[role=dialog]"), s = el.closest && el.closest(".tlscroll,.tablewrap,.wide");
+      if (d && d.offsetWidth || s && s.scrollWidth > s.clientWidth + 1) return;
+      if (step(right, el)) e.preventDefault();
+    });
+  }
+  
+
+  function flow(box, draw, o = {}) {
+    const pick = e => !!o.pick && e.matches(o.pick), come = (els, d) => { if (o.come) o.come(els, d); };
+    if (!on() || !box.children.length) { draw(); if (on()) { enter(box.children, o.dir || 0); if (o.pick) come(box.querySelectorAll(o.pick), 160); } return; }
+    const all = () => [...box.querySelectorAll("[data-f]")].filter(e => !e.checkVisibility || e.checkVisibility()), near = r => r.top < innerHeight + 60 && r.bottom > -60;
+    const place = e => { const p = e.parentElement.closest("[data-f]"), up = p && box.contains(p) ? p : box, r = e.getBoundingClientRect(), b = up.getBoundingClientRect(), a = box.getBoundingClientRect(); return { up: up === box ? "" : up.dataset.f, p: [r.left - b.left, r.top - b.top], q: [r.left - a.left, r.top - a.top], seen: near(r) }; };
+    const old = new Map(all().map(e => [e.dataset.f, { e, ...place(e), bg: getComputedStyle(e).backgroundColor }])), nums = snap(box);
+    draw();
+    const seen = new Set(), fresh = [];
+    all().map(e => [e, place(e)]).forEach(([e, now]) => {
+      const was = old.get(e.dataset.f), k = was && was.up === now.up ? "p" : "q"; seen.add(e.dataset.f); if (!was) { if (now.seen) fresh.push(e); return; }
+      if (!was.seen && !now.seen) return; const x = was[k][0] - now[k][0], y = was[k][1] - now[k][1]; if (Math.abs(y) > innerHeight) { if (now.seen) fresh.push(e); return; }
+      const bg = getComputedStyle(e).backgroundColor, a = {}, b = {};
+      if (Math.abs(x) > 1 || Math.abs(y) > 1) { a.transform = `translate(${x}px,${y}px)`; b.transform = "none"; } if (bg !== was.bg) { a.backgroundColor = was.bg; b.backgroundColor = bg; }
+      if (Object.keys(a).length) e.animate([a, b], { duration: 380, easing: EASE });
+    });
+    const top = fresh.filter(e => !fresh.includes(e.parentElement.closest("[data-f]"))); come(top.filter(pick), 110); enter(top.filter(e => !pick(e)), o.dir || 0);
+    old.forEach((was, k) => {
+      if (seen.has(k) || !pick(was.e)) return; const p = was.e.parentElement.closest("[data-f]"), to = p && box.querySelector(`[data-f="${p.dataset.f}"]`); if (!to) return;
+      const c = document.createElement(was.e.parentElement.tagName); c.className = was.e.parentElement.className + " gone"; c.setAttribute("aria-hidden", "true"); was.e.removeAttribute("data-f"); c.append(was.e); c.style.left = was.p[0] + "px"; c.style.top = was.p[1] + "px"; to.appendChild(c);
+      const end = () => c.remove(); c.animate([{ opacity: 1 }, { opacity: 0, transform: "translateY(-10px)" }], { duration: 160, fill: "forwards" }).finished.then(end, end);
+    });
+    morph(box, nums, 420);
+  }
+   
+  function reach(els, part = .3) {
+    const l = [...els]; if (!window.IntersectionObserver) { l.forEach(e => e.classList.add("in")); return; }
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: part }); l.forEach(e => io.observe(e));
+  }
+   
+  function fold(el, show, after) {
+    const run = el._fold = {}, end = () => { if (el._fold !== run) return; el._fold = null; if (run.a) run.a.cancel(); el.style.overflow = ""; if (!show) el.hidden = true; if (after) after(); };
+    el.getAnimations().forEach(a => a.cancel()); el.hidden = false; if (!on()) { end(); return; }
+    const s = getComputedStyle(el), whole = { opacity: 1 }, flat = { opacity: 0 }; for (const k of ["height", "paddingTop", "paddingBottom", "marginTop", "marginBottom"]) { whole[k] = s[k]; flat[k] = "0px"; }
+    el.style.overflow = "clip"; const ms = show ? 280 : 200; run.a = el.animate(show ? [flat, whole] : [whole, flat], { duration: ms, easing: EASE, fill: "forwards" }); setTimeout(end, ms + 20);
+  }
+   
+  function tell(el, text, bad = false) {
+    const was = el.textContent; el.classList.toggle("bad", !!bad); if (was === text && !el.hidden) return;
+    if (!text) { if (was) fold(el, false, () => { el.textContent = ""; el.hidden = false; }); return; }
+    el.textContent = text; if (!was || el.hidden) fold(el, true); else if (on()) fade(el, 0);
+  }
+  return { on, snap, morph, enter, hold, swap, flow, fold, tell, reach, theme, EASE };
+})();
+
+
+window.TIQ_ASK = (() => {
+  function open(text, o) {
+    return new Promise(done => {
+      const d = document.createElement("dialog"), p = document.createElement("p"), row = document.createElement("div"), make = (t, c) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.className = c; row.append(b); return b; };
+      d.className = "ask"; d.setAttribute("role", "alertdialog"); p.textContent = text; p.id = "ask-t"; d.setAttribute("aria-labelledby", "ask-t"); d.append(p);
+      const field = "value" in o ? document.createElement("input") : null; if (field) { field.type = "text"; field.value = o.value; field.setAttribute("aria-labelledby", "ask-t"); d.append(field); } d.append(row);
+      let over = false; const end = v => { if (over) return; over = true; if (d.open) d.close(); setTimeout(() => d.remove(), 300); done(v); };
+      const no = o.no ? make(o.no, "") : null, yes = make(o.yes, o.bad ? "bad" : "yes"), off = () => end(o.off);
+      if (no) no.onclick = off; yes.onclick = () => end(field ? field.value : true); d.addEventListener("cancel", e => { e.preventDefault(); off(); }); d.addEventListener("close", off);
+      d.addEventListener("click", e => { e.stopPropagation(); if (e.target === d) off(); }); d.addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter" && e.target === field) { e.preventDefault(); yes.click(); } });
+      document.body.append(d); d.showModal(); (field || (o.bad && no) || yes).focus(); if (field) field.select();
+    });
+  }
+  return { say: t => open(t, { yes: "Rendben", off: true }), sure: (t, yes = "Igen", bad = false) => open(t, { yes, bad, no: "Mégse", off: false }), word: (t, value = "", yes = "Mentés") => open(t, { yes, value, no: "Mégse", off: null }) };
+})();
+ 
+addEventListener("pointerover", e => { const b = e.pointerType === "mouse" && e.target.closest && e.target.closest("button[aria-label]:not([title]),a[aria-label]:not([title])"); if (b && !b.textContent.trim()) b.title = b.getAttribute("aria-label"); }, { passive: true });
+ 
+addEventListener("DOMContentLoaded", () => { const n = document.querySelector("nav.subnav"), a = n && n.querySelector(".on"); if (a) n.scrollLeft = a.offsetLeft - n.offsetLeft - (n.clientWidth - a.offsetWidth) / 2; });
+
+
+(() => {
+  const fit = () => document.querySelectorAll("[data-fit]").forEach(box => {
+    const all = [...box.querySelectorAll(box.dataset.fit)], bars = [...box.querySelectorAll("i")].map(e => [e, e.getBoundingClientRect()]), kept = [];
+    all.forEach(e => { e.style.visibility = ""; });
+    const hit = (r, k, gap) => r.left < k.right + gap && r.right + gap > k.left && r.top < k.bottom && r.bottom > k.top;
+    all.map((e, i) => ({ e, i, r: e.getBoundingClientRect(), p: e.classList.contains("ex") ? 0 : 1 })).filter(o => o.r.width).sort((a, b) => a.p - b.p || a.i - b.i)
+      .forEach(o => { if (kept.some(k => hit(o.r, k, 3)) || bars.some(([e, r]) => !e.contains(o.e) && hit(o.r, r, -2))) o.e.style.visibility = "hidden"; else kept.push(o.r); });
+  });
+  addEventListener("DOMContentLoaded", () => { fit(); if (document.fonts) document.fonts.ready.then(fit); addEventListener("resize", fit); });
+  document.addEventListener("solo-shown", fit);
+})();
+
+
+window.TIQ_SLICE = (cx, cy, r, R, a, b, text, fs) => {
+  const w = fs * .6 * text.length / 2, h = fs * .36, gap = .9, mid = (a + b) / 2, rm = (r + R) / 2, edge = [];
+  for (let i = -4; i <= 4; i++) edge.push([w * i / 4, -h], [w * i / 4, h]); edge.push([-w, 0], [w, 0]);
+  const inside = (x, y) => edge.every(([p, q]) => {
+    const u = x + p, v = y + q, d = Math.hypot(u, v); if (d > R - gap || d < r + gap) return false; if (b - a > 6.28) return true;
+    let t = Math.atan2(u, -v); while (t < a) t += 2 * Math.PI; if (t > b) return false;
+    const off = z => z < Math.PI / 2 ? d * Math.sin(z) : d; return off(t - a) >= gap && off(b - t) >= gap;
+  });
+  let best = null, far = Infinity;
+  for (let i = -14; i <= 14; i++) for (let j = 0; j <= 14; j++) {
+    const t = mid + (b - a) / 2 * i / 15, d = r + (R - r) * j / 14, x = d * Math.sin(t), y = -d * Math.cos(t), e = Math.hypot(x - rm * Math.sin(mid), y + rm * Math.cos(mid));
+    if (e < far && inside(x, y)) { far = e; best = [cx + x, cy + y]; }
+  }
+  return best;
+};
+
+
+(() => {
+  const name = location.pathname.split("/").pop().replace(".html", "") || "index", busy = /^(strength|nutrition|body|control|links)$/.test(name), root = document.documentElement;
+  const day = () => { try { return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Budapest" }).format(new Date()); } catch (e) { return ""; } };
+  const kept = () => { try { return Object.keys(localStorage).filter(k => /^solo-/.test(k) && k !== "solo-home-place").sort().map(k => k + "=" + localStorage.getItem(k)).join("\n"); } catch (e) { return ""; } };
+  
+  const again = () => fetch(location.href, { method: "HEAD", cache: "no-store" }).then(r => { if (r.ok) location.reload(); }, () => {   });
+  const born = day(); let was = null;
+  addEventListener("pagehide", () => { was = kept(); });
+  addEventListener("pageshow", e => {
+    if (!e.persisted || was === null || was === kept() && born === day()) return; if (!busy) { again(); return; }
+    try { const t = localStorage.getItem("solo-theme"), m = localStorage.getItem("solo-motion"); if (t) root.dataset.theme = t; if (m) root.dataset.motion = m; } catch (x) {   }
+  });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && !busy && name !== "index" && born !== day()) again(); });
+})();
+
+document.addEventListener("click", e => {
+  if (!e.target.closest || !e.target.closest("[data-theme-switch]")) return;
+  const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme:dark)").matches;
+  TIQ_MOVE.theme(() => { r.dataset.theme = dark ? "light" : "dark"; }); try { localStorage.setItem("solo-theme", dark ? "light" : "dark"); } catch (x) {   }
+});
+</script><script>window.TIQ_SOLO={"version":"7487a3d0","worker":"sw.js"}</script><script>
+
+window.TIQ_LOCAL = (() => {
+"use strict";
+
+
+function phoneStore(kinds, changed, back) {
+  const ASIDE = "-damaged-", held = {}, raw = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  const set = (k, t) => { try { localStorage.setItem(k, t); return true; } catch { return false; } }, del = k => { try { localStorage.removeItem(k); } catch { } };
+  const parse = t => { try { return JSON.parse(t); } catch { return null; } };
+  function read(k) {
+    const t = raw(k), good = x => { try { return !!(x && kinds[k].whole(x)); } catch { return false; } }; if (!t) return { ok: true, list: [] }; const a = parse(t);
+    if (Array.isArray(a)) return { ok: a.every(good), list: a.filter(good) };
+    if (kinds[k].one) return good(a) ? { ok: true, list: [a] } : { ok: false, list: [] };
+    return { ok: false, list: (t.match(/\{(?:[^{}"]|"(?:[^"\\]|\\.)*")*\}/g) || []).map(parse).filter(good) };
+  }
+  
+  const aside = k => { const t = raw(k); if (t !== null && !set(k + ASIDE + Date.now(), t)) return false; del(k); return true; };
+  function stored(k) { const r = read(k); if (!r.ok && aside(k) && !kinds[k].one) put(k, r.list); return r.list; }
+  function list(k) { const s = stored(k), h = held[k]; return h ? [...h.list, ...s.filter(x => !h.seen.has(kinds[k].id(x)))] : s; }
+  function put(k, a) {   
+    const s = stored(k), ok = read(k).ok && set(k, JSON.stringify(a));
+    if (ok) delete held[k]; else held[k] = { list: a, seen: new Set([...held[k]?.seen || [], ...[...s, ...a].map(kinds[k].id)]) };
+    if (disk && !kinds[k].one) { tick = Math.max(Date.now(), tick + 1, at(k) + 1); if (ok) set(k + AT, String(tick)); second(k, tick); }
+    changed?.(); return ok;
+  }
+  
+
+  const AT = "-at", disk = back && diskCopy(), at = k => +raw(k + AT) || 0, lists = Object.keys(kinds).filter(k => !kinds[k].one); let tick = 0;   
+  const found = disk && Object.fromEntries(lists.map(k => { const r = read(k); return [k, { at: r.ok ? at(k) : -1, ids: new Set(r.list.map(kinds[k].id)) }]; }));
+  const second = (k, t) => looked.then(() => disk.set(k, { at: Math.max(t, at(k)), list: list(k) }));
+  const looked = disk && Promise.all(lists.map(k => disk.get(k).then(c => {
+    const id = kinds[k].id, now = new Map(list(k).map(x => [id(x), x])), was = found[k];
+    const more = c?.at > was.at ? c.list.filter(x => now.has(id(x)) || !was.ids.has(id(x))) : [];
+    if (!more.some(x => !now.has(id(x)))) { if (c?.at !== at(k) && now.size) second(k, at(k)); return; }
+    const old = new Set(more.map(id)); put(k, [...more.map(x => now.get(id(x)) || x), ...[...now.values()].filter(x => !old.has(id(x)))]); back(k);
+  }).catch(() => { })));
+  const settle = () => { for (const k of Object.keys(held)) put(k, list(k)); };
+  const unsaved = () => Object.keys(held).reduce((n, k) => { const s = new Set(stored(k).map(kinds[k].id)); return n + held[k].list.filter(x => !s.has(kinds[k].id(x))).length; }, 0);
+  function damaged() {   
+    const out = Object.keys(kinds).filter(k => !read(k).ok); try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (Object.keys(kinds).some(q => k.startsWith(q + ASIDE))) out.push(k); } } catch { } return out;
+  }
+  const text = () => damaged().map(k => k + "\n" + raw(k)).join("\n\n");
+  const drop = () => { for (const k of damaged()) { const a = kinds[k] && !kinds[k].one && list(k); del(k); if (a) put(k, a); } changed?.(); };
+  return { raw, list, put, settle, unsaved, damaged, aside, text, drop, disk };
+}
+
+
+function diskCopy() {
+  const db = new Promise(ok => { try { const r = indexedDB.open("solo-keep", 1); r.onupgradeneeded = () => r.result.createObjectStore("now"); r.onsuccess = () => ok(r.result); r.onerror = r.onblocked = () => ok(null); } catch { ok(null); } });
+  const shelf = (d, mode) => d.transaction("now", mode, { durability: "strict" }).objectStore("now");
+  const get = k => db.then(d => d && new Promise(ok => { const r = shelf(d, "readonly").get(k); r.onsuccess = () => ok(r.result ?? null); r.onerror = () => ok(null); })).catch(() => null);
+  const set = (k, v) => db.then(d => { if (!d) return; const s = shelf(d, "readwrite"), r = s.get(k); r.onsuccess = () => { if (!(r.result?.at > v.at)) s.put(v, k); }; }).catch(() => { });
+  return { get, set };
+}
+
+  const O = window.TIQ_SOLO, D = window.TIQ_STRENGTH || window.TIQ_MUSCLES || {}, T = D.table || {}, LOG = "solo-strength-log", OWN = "solo-strength-own", SAVED = "solo-strength-saved", LISTED = 40, DAY = 864e5;
+  const parse = t => { try { return JSON.parse(t); } catch { return null; } };
+  const sound = x => !!x && x.schema === "strength_session" && typeof x.session_id === "string" && Number.isInteger(x.revision) && !isNaN(Date.parse(x.started_at_utc)) && !isNaN(Date.parse(x.ended_at_utc)) && typeof x.routine_name === "string" && Array.isArray(x.exercises)
+    && x.exercises.every(e => typeof e.exercise_id === "string" && Array.isArray(e.sets) && e.sets.every(s => Number.isInteger(s.set_no) && typeof s.weight_kg === "number" && (s.reps === null) !== (s.duration_s === null)));
+  
+  const whole = (x, lo, hi) => Number.isInteger(x) && x >= lo && x <= hi, isDate = x => typeof x === "string" && /^\d{4}-\d\d-\d\d$/.test(x) && !isNaN(new Date(x + "T12:00Z")) && new Date(x + "T12:00Z").toISOString().slice(0, 10) === x, apart = (a, b) => (Date.parse(b) - Date.parse(a)) / DAY;
+  const known = x => { if (typeof x !== "string") return false; if (!D.table) return true; const [k, v] = x.split("/"); return Object.hasOwn(T, k) && (!v || !!T[k].vars?.some(o => o.v === v)); };
+  const blockOk = b => !!b && whole(b.rest, 15, 600) && whole(b.rir, 0, 5) && Array.isArray(b.s) && whole(b.s.length, 1, 3) && b.s.every(s => !!s && known(s.ex) && whole(s.sets, 1, 10) && whole(s.lo, 1, 60) && whole(s.hi, s.lo, 60));
+  const spanOk = s => !!s && isDate(s.start) && isDate(s.until) && !!s.wishes && typeof s.wishes === "object" && !Array.isArray(s.wishes) && Array.isArray(s.workouts) && new Set(s.workouts.map(w => w?.date)).size === s.workouts.length
+    && s.workouts.every(w => !!w && isDate(w.date) && w.date >= s.start && w.date < s.until && typeof w.keep === "boolean" && typeof w.name === "string" && /^[\p{L}\p{N}_ .,:+–-]{1,60}$/u.test(w.name) && whole(w.min, 5, 240) && Array.isArray(w.blocks) && whole(w.blocks.length, 1, 20) && w.blocks.every(blockOk));
+  const spansOk = l => Array.isArray(l) && l.every((s, i) => spanOk(s) && s.start < s.until && (!i || l[i - 1].until <= s.start));
+  
+  const phone = phoneStore({ [LOG]: { id: x => x.id, whole: x => typeof x.id === "string" && typeof x.body === "string" && sound(parse(x.body)) }, [OWN]: { id: x => x.id, whole: x => typeof x.id === "string" && typeof x.at === "number" && typeof x.body === "string" && spansOk(parse(x.body)) } }, null, () => { date(); if (typeof refresh === "function") refresh(); });
+  const sessions = () => phone.list(LOG).map(x => parse(x.body)).sort((a, b) => a.started_at_utc < b.started_at_utc ? -1 : a.started_at_utc > b.started_at_utc ? 1 : a.session_id < b.session_id ? -1 : 1);
+  function keep(more) {   
+    const m = new Map(phone.list(LOG).map(x => [x.id, x])); for (const s of more) if (!m.has(s.session_id) || m.get(s.session_id).rev <= s.revision) m.set(s.session_id, { id: s.session_id, rev: s.revision, body: JSON.stringify(s) });
+    return phone.put(LOG, [...m.values()]);
+  }
+
+   
+  const own = () => phone.list(OWN)[0] || null, spans = () => parse(own()?.body) || [], keepOwn = (l, at = Date.now()) => phone.put(OWN, [{ id: "own", at, body: JSON.stringify(l) }]);
+  function planned(b) {   
+    if (!b || !isDate(b.start) || b.workouts !== null && !(spanOk(b) && b.workouts.length && apart(b.start, b.until) > 0 && apart(b.start, b.until) <= 200)) return null;
+    const l = spans().filter(s => s.start < b.start).map(s => ({ ...s, until: s.until < b.start ? s.until : b.start, workouts: s.workouts.filter(w => w.date < b.start) }));
+    return b.workouts === null ? l : [...l, { start: b.start, until: b.until, wishes: b.wishes, workouts: [...b.workouts].sort((x, y) => x.date < y.date ? -1 : 1) }];
+  }
+  const uniq = l => [...new Set(l)], WARM = 8;
+  function choices(ex) {
+    const k = ex.split("/")[0], main = T[k].m[0], near = O.moves.find(m => m[0].includes(k)) || O.moves[O.main[main]], bare = T[k].eq === "bodyweight", free = Object.keys(T).filter(x => T[x].eq === "bodyweight" && T[x].m.includes(main) && x !== k), bw = uniq([...bare ? [ex] : [], ...near ? near[1] : free]);
+    return { gym: uniq([ex, ...(near ? near[0] : []).filter(x => x !== k)]), bw: bw.length ? bw : [ex] };
+  }
+  function routine(w) {
+    const used = new Set(), has = (s, l) => T[s.ex.split("/")[0]].m.some(m => l.includes(m)), all = w.blocks.flatMap(b => b.s), leg = all.find(s => has(s, ["quad", "adduct", "ham", "glute"]));
+    const blocks = w.blocks.map(b => ({ rest: b.rest, load: `${w.keep ? "a megszokott súly, " : ""}${b.rir} ismétlés maradjon benned`, s: b.s.map(s => ({ sets: s.sets, lo: s.lo, hi: s.hi, alt: choices(s.ex) })) }));
+    for (const s of blocks.flatMap(b => b.s)) { const bw = s.alt.bw, one = bw.find(x => !used.has(x)) || bw[0]; s.alt.bw = [one, ...bw.filter(x => x !== one)]; used.add(one); }   
+    return { plan: "own-" + w.date, name: w.name, date: w.date, min: WARM + Math.max(1, w.min - WARM), warm: WARM, prep: !leg ? "any" : has(leg, ["quad", "adduct"]) ? "squat" : "hinge", blocks, version: "saját", own: 1 };
+  }
+  const view = (l = spans()) => l.length ? { spans: l.map(s => [s.start, s.until]), wishes: l.at(-1).wishes, routines: l.flatMap(s => s.workouts.map(routine)) } : null;
+
+   
+  const isoDay = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+  const monday = t => { const d = new Date(t); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return isoDay(d); };
+  function current(ex, v) { const a = D.alias || {}, k = a[`${ex}/${v}`] || (v === null || Object.hasOwn(a, ex) ? a[ex] : null); return k ? [k.split("/")[0], k.split("/")[1] || null] : [ex, v]; }
+  const fields = (t, v) => ({ n: 1, ...t, ...t.vars?.find(x => x.v === v)?.o });
+  const better = (a, b, mode) => (mode === "assist" ? a[0] < b[0] : a[0] > b[0]) || a[0] === b[0] && a[1] > b[1];
+  function work(e) {
+    const by = new Map(); for (const x of e.sets) if (x.type === "work") by.set(x.set_no, [...by.get(x.set_no) || [], x]);
+    return [...by].sort((a, b) => a[0] - b[0]).map(([, s]) => { const timed = s[0].duration_s !== null, n = s.map(x => x.duration_s === null ? x.reps : x.duration_s); return { w: s[0].weight_kg, r: Math.min(...n), n, reps: timed ? 0 : n.reduce((a, b) => a + b, 0) * (s[0].side === "each" ? 2 : 1) }; });
+  }
+  function read(all) {
+    const last = {}, notes = {}, variants = {}, weeks = {}, listed = [];
+    for (const s of all) {
+      let sets = 0, kg = 0, best = 0; const week = weeks[monday(s.started_at_utc)] ??= {}, day = new Map(), detail = [];
+      for (const e of s.exercises) {
+        const [ex, v] = current(e.exercise_id, e.variant_id), w = work(e), known = Object.hasOwn(T, ex); sets += w.length;
+        let key = v === null || known && T[ex].vars?.[0]?.v === v ? ex : `${ex}/${v}`; if ("note" in e) notes[ex] = e.note;
+        if (w.length) detail.push([key, e.rir_last, w.map(x => [x.w, ...x.n])]); if (!known || !w.length) continue;
+        const t = fields(T[ex], v); if (t.mode !== "assist" && t.load !== "band") kg += w.reduce((a, x) => a + x.w * x.reps, 0) * t.n;
+        variants[ex] = key; week[key] = (week[key] || 0) + w.length;
+        if (t.mode === "added" && t.load !== "band" && !w.some(x => x.w)) key += "@bw";
+        const d = day.get(key) || [t.mode, [], null]; d[1].push(...w.map(x => [x.w, x.r])); d[2] = e.rir_last; day.set(key, d);
+      }
+      for (const [key, [mode, vals, rir]] of day) {
+        const before = last[key]?.[2] || vals[0]; let top = before; for (const v of vals) if (better(v, top, mode)) top = v;
+        if (last[key] && top !== before) best++; last[key] = [s.started_at_utc, vals, top, rir];
+      }
+      listed.unshift({ id: s.session_id, start: s.started_at_utc, name: s.routine_name, plan: s.plan_workout_id, sets, kg: Math.floor(kg + .5) || null, min: Math.max(1, Math.round((Date.parse(s.ended_at_utc) - Date.parse(s.started_at_utc)) / 6e4)), rpe: s.session_rpe, note: s.note, best, detail });
+    }
+    return { last, variants, notes, sessions: listed.slice(0, LISTED), weeks, done: [...new Set(listed.map(x => x.plan).filter(Boolean))].sort() };
+  }
+
+  
+
+  const R = D.routines || O.routines || [], PLAN = R.map(r => r.plan), GAPS = [2, 2, 3];
+  function dated(all, now = Date.now(), held = spans()) {
+    const days = new Map(); for (const s of all) if (s.plan_workout_id) days.set(s.plan_workout_id, isoDay(s.started_at_utc));
+    let round = 1; const name = p => round > 1 ? `r${round}-${p}` : p; while (PLAN.length && PLAN.every(p => days.has(name(p)))) round++;
+    const noon = d => new Date(d + "T12:00").getTime(), lastDay = all.findLast(s => s.plan_workout_id); let at = noon(isoDay(now)); if (lastDay) at = Math.max(at, noon(isoDay(lastDay.started_at_utc)) + 2 * DAY);
+    const free = t => { for (const s of held) if (s.start <= isoDay(t) && isoDay(t) < s.until) t = noon(s.until); return t; }; at = free(at);
+    return PLAN.map((p, i) => { const plan = name(p); if (days.has(plan)) return { plan, date: days.get(plan) }; const date = isoDay(at); at = free(at + GAPS[i % 3] * DAY); return { plan, date }; });
+  }
+  function date() {   
+    dated(sessions()).forEach((x, i) => { R[i] = { ...R[i], ...x }; });
+    if (!window.TIQ_MUSCLES) return; const weeks = {}, until = {}, mine = view();
+    for (const r of [...R.filter(r => !mine?.spans.some(s => s[0] <= r.date && r.date < s[1])), ...mine?.routines || []]) { const w = weeks[monday(r.date + "T12:00")] ??= { n: r.week, sets: {} }; for (const b of r.blocks) for (const a of b.s) { const ex = a.alt.gym[0]; w.sets[ex] = (w.sets[ex] || 0) + a.sets; for (const p of ["gym", "bw"]) { const u = until[a.alt[p][0]] ??= {}; if (!(u[p] > r.date)) u[p] = r.date; } } }
+    for (const [k, v] of [["weeks", weeks], ["until", until]]) { for (const x of Object.keys(D[k])) delete D[k][x]; Object.assign(D[k], v); }
+  }
+  date();
+
+   
+  const sha256 = async t => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map(x => (x + 256).toString(16).slice(1)).join("");
+  async function answer(path, o) {
+    if (path === "session" && o.method === "POST") {
+      const s = parse(o.body); if (!sound(s)) return [400, { ok: false, message: "hibás edzésadat" }];
+      if (!keep([s])) return [507, { ok: false, message: "nincs hely a telefonon" }]; navigator.storage?.persist?.().catch(() => { }); date(); mark(); return [200, { ok: true, sha256: await sha256(o.body) }];
+    }
+    if (path === "history") { date(); return [200, { ok: true, ...read(sessions()), own: view() }]; }
+    if (path === "plan" && o.method === "POST") {
+      const l = planned(parse(o.body)); if (!l) return [400, { ok: false, message: "hibás edzésterv" }];
+      if (!keepOwn(l)) return [507, { ok: false, message: "nincs hely a telefonon" }]; date(); mark(); return [200, { ok: true, own: view() }];
+    }
+    const s = path.startsWith("session/") && sessions().find(x => x.session_id === path.slice(8)); return s ? [200, { ok: true, session: s }] : [404, { ok: false, message: "nincs ilyen edzés" }];
+  }
+  const net = window.fetch.bind(window), API = "/api/strength/";
+  window.fetch = (url, o = {}) => typeof url === "string" && url.startsWith(API) ? answer(url.slice(API.length), o).then(([status, body]) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } })) : net(url, o);
+
+   
+  const $ = q => document.querySelector(q), box = () => $("#copy"), lastCopy = () => { try { return +localStorage.getItem(SAVED) || 0; } catch { return 0; } }, dayText = t => new Date(t).toLocaleDateString("hu-HU", { year: "numeric", month: "long", day: "numeric" });
+  const due = () => { const n = sessions(); return n.length > 0 && Date.now() - Math.max(lastCopy(), Date.parse(n[0].started_at_utc)) > 30 * DAY; };   
+  const mark = () => $("nav.solo [data-copy]")?.classList.toggle("due", due());
+  function show(say = "") {
+    const n = sessions().length, mine = spans().length > 0, at = lastCopy(); box().innerHTML = `<div class="sh"><h2>Biztonsági mentés</h2><p>A napló és a saját erőterv csak ezen a telefonon van meg. Ajánlott havonta fájlba menteni.</p><p class="lo">Rögzített edzések: ${n}. Utolsó mentés: ${at ? dayText(at) : "még nem készült"}.</p>
+    <div class="two"><button type="button" class="btn" data-copy-do="save" ${n || mine ? "" : "disabled"}>Mentés fájlba</button><button type="button" class="btn" data-copy-do="load">Visszatöltés</button></div><input type="file" accept=".json,application/json" hidden><p role="status">${say}</p>
+    <h2>Tudnivalók</h2><p class="lo">Az edzésterv általános javaslat, edző nem ellenőrizte. Az alkalmazás nem ad orvosi vagy edzői tanácsot. Fájdalomnál a gyakorlat abbahagyása vagy cseréje szükséges, szokatlan tünetnél orvosi vizsgálat.</p>${O.version ? `<p class="lo">Változat: ${O.version}</p>` : ""}<button type="button" class="btn line" data-copy-do="close">Bezárás</button></div>`;
+    if (!box().open) box().showModal();
+  }
+  async function save() {
+    const text = JSON.stringify({ schema: "strength_backup", schema_version: 2, saved_at_utc: new Date().toISOString(), sessions: sessions(), own: own() && { at: own().at, spans: spans() } }), f = new File([text], `edzesnaplo-${isoDay(Date.now())}.json`, { type: "application/json" });
+    const done = () => { try { localStorage.setItem(SAVED, String(Date.now())); } catch { } mark(); show("Mentés elkészült."); };
+    if (matchMedia("(pointer:coarse)").matches && navigator.canShare?.({ files: [f] })) try { await navigator.share({ files: [f] }); done(); return; } catch (e) { if (e.name === "AbortError") return; }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); done();
+  }
+  async function load(file) {
+    const b = parse(await file.text()), n = sessions().length; if (b?.schema !== "strength_backup" || !Array.isArray(b.sessions) || !b.sessions.every(sound) || b.own && !(typeof b.own.at === "number" && spansOk(b.own.spans))) { show("A fájl nem ennek a naplónak a mentése. A napló nem változott."); return; }
+    const plan = b.own && b.own.at > (own()?.at ?? 0);   
+    if (!keep(b.sessions) || plan && !keepOwn(b.own.spans, b.own.at)) { show("A visszatöltés nem sikerült: nincs elég hely a telefonon."); return; } date(); mark(); if (typeof refresh === "function") refresh(); show(`Visszatöltve: ${sessions().length - n} edzés${plan ? ", saját erőterv" : ""}.`);
+  }
+  document.addEventListener("click", ev => {
+    if (ev.target.closest("nav.solo [data-copy]")) { show(); return; } if (ev.target === box()) { box().close(); return; }
+    const b = ev.target.closest("[data-copy-do]"); if (b) ({ save, load: () => box().querySelector("input").click(), close: () => box().close() })[b.dataset.copyDo]();
+  });
+  document.addEventListener("change", ev => { if (ev.target.closest("#copy") && ev.target.files?.[0]) load(ev.target.files[0]); });
+  addEventListener("DOMContentLoaded", mark);
+
+  
+
+  if (O.worker && "serviceWorker" in navigator) {
+    const sw = navigator.serviceWorker; let reg = null, had = !!sw.controller, newer = false, away = Infinity;
+    sw.register(O.worker).then(r => { reg = r; }).catch(() => { }); sw.addEventListener("controllerchange", () => { newer = had; had = true; });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) { away = Date.now(); return; }
+      if (newer && Date.now() - away > 3e5 && !$("dialog[open],.work,.end,.run")) location.reload(); else reg?.update().catch(() => { });
+    });
+  }
+  return { read, dated, sound, keep, sessions, view, planned };
+})();
+</script><script>"use strict";
+
+
+const D = window.TIQ_MOVES, M = D.moves, B = D.blocks, $ = q => document.querySelector(q);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])), low = s => s.charAt(0).toLowerCase() + s.slice(1), plain = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u00ad]/g, "");
+const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`, names = l => l.map(x => D.muscles[x]).join(", ");
+const TABS = { warmup: "Edzés előtt", cooldown: "Edzés után", mobility: "Átmozgatás" };   
+const KEY = "solo-moves", SOUND = "solo-strength-sound", GAP = 6;
+const kept = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+let tab = "warmup", kind = "", mus = "", q = "", all = false, run = null, came = false;
+
+{ const s = history.state; if (s && s.moves) { ({ tab, kind, mus, q, all } = s.moves); came = true; } }
+const stay = () => { try { history.replaceState({ moves: { tab, kind, mus, q, all } }, ""); } catch (e) {   } };
+
+const SAME = { ham: "hátsó comb", quad: "első comb", calf: "lábszár achilles", glute: "fenék", core: "has derék", trap: "trapéz", adduct: "belső comb", shin: "lábszár", roll: "roller henger görgő izomláz", mobility: "mobilizálás", stretch: "lazítás" };
+
+ 
+const doseOf = m => { if (!m.lo) return ""; const side = m.side || m.measure.endsWith("_side"), n = m.lo === m.hi ? m.lo : `${m.lo}–${m.hi}`; return `${m.sets !== "1" ? m.sets.replace("-", "–") + " × " : ""}${n} ${D.units[m.unit]}${side ? ", oldalanként" : ""}`; };
+function hits() {
+  const w = plain(q).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  return Object.keys(M).filter(k => { const m = M[k]; if (w.length) { const s = plain([m.hu, m.also || "", m.en, D.kinds[m.kind], ...(m.axes || []).flatMap(a => a.o.map(o => o.hu)), ...(m.m || []).map(x => D.muscles[x]), ...[m.kind, ...(m.m || [])].map(x => SAME[x] || "")].join(" ")); return w.every(x => s.includes(x)); }
+    return (!kind || m.kind === kind) && (!mus || (m.m || []).includes(mus)); }).sort((a, b) => M[a].hu.localeCompare(M[b].hu, "hu"));
+}
+const chips = (a, first, o, on) => `<div class="fr" role="group">${[["", first], ...Object.entries(o)].map(([k, v]) => `<button type="button" class="btn" data-a="${a}" data-v="${k}" aria-pressed="${on === k}">${v.charAt(0).toUpperCase() + v.slice(1)}</button>`).join("")}</div>`;
+function found() {
+  const l = hits(), show = all || l.length <= 12 ? l : l.slice(0, 10);
+  $("#ls").innerHTML = l.length ? `<ul class="lst cat">${show.map(k => `<li><button type="button" data-a="open" data-v="${k}"><b>${esc(M[k].hu)}</b><small>${[D.kinds[M[k].kind], names(M[k].m || [])].filter(Boolean).map(esc).join(" · ")}</small></button></li>`).join("")}</ul>${show.length < l.length ? `<button type="button" class="btn line" style="width:100%" data-a="all">Mind a ${l.length} mutatása</button>` : ""}` : `<p class="lo" style="margin-top:10px">Nincs találat.</p>`;
+  $("#fl").hidden = !!q.trim(); stay();
+}
+function home() {
+  const mine = Object.entries(B).filter(([, b]) => tab === "mobility" ? b.role === "mobility" || b.role === "reentry" : b.role === tab), used = Object.fromEntries(Object.entries(D.muscles).filter(([k]) => Object.values(M).some(m => (m.m || []).includes(k))));
+  $("#app").innerHTML = `<h1>Mozgástár</h1><div class="cols"><section class="sheet"><h2>Vezetett sorozatok</h2><p class="lo">Lépésenként, időméréssel. A naplóba nem kerül be.</p>
+  <div class="fr" role="group">${Object.entries(TABS).map(([k, v]) => `<button type="button" class="btn" data-a="tab" data-v="${k}" aria-pressed="${tab === k}">${v}</button>`).join("")}</div>
+  <ul class="lst blk">${mine.map(([k, b]) => `<li><button type="button" data-a="block" data-v="${k}"><b>${esc(b.hu.replace(/^(Bemelegítés|Levezetés):? /, "").replace(/^./, c => c.toUpperCase()))}</b><span class="p">${b.min}<small> perc</small></span></button></li>`).join("")}</ul></section>
+  <section class="sheet"><h2>Kardió, átmozgatás, nyújtás</h2><input type="search" class="find" placeholder="Keresés ${Object.keys(M).length} mozgásban" aria-label="Mozgás keresése" autocomplete="off" enterkeyhint="search" value="${esc(q)}">
+  <div id="fl">${chips("kind", "Minden", D.kinds, kind)}${chips("mus", "Minden izom", used, mus)}</div><div id="ls"></div></section></div>
+  <details class="sheet" style="margin-top:14px"><summary>Időtartamok forrása</summary><p>Az ismétlések és az idők bevált gyakorlaton alapuló saját szabályok, nem kutatási eredmények. A nyújtás ajánlott ideje edzés után vagy külön: egy izom hosszú, 60 mp-es vagy annál hosszabb tartása közvetlenül az erőkifejtés előtt átmenetileg kissé rontotta a teljesítményt (Behm 2016, DOI 10.1139/apnm-2015-0235, 1. és 9. o., ellenőrizetlen). A nyújtás az izomlázon alig változtat (Herbert 2011, DOI 10.1002/14651858.CD004577.pub3, csak kivonat, ellenőrizetlen).</p><p>Szokatlan tünetnél (mellkasi fájdalom, szédülés, erősödő fájdalom) az edzés abbahagyása és orvosi vizsgálat szükséges.</p></details>`;
+  found();
+}
+const dlg = $("#dlg"), still = (document.documentElement.dataset.motion ? document.documentElement.dataset.motion === "off" : matchMedia("(prefers-reduced-motion:reduce)").matches);
+const pic = k => D.ids.includes(k) ? k : D.ids.includes(k.split("/")[0]) ? k.split("/")[0] : "";
+const TURN = (document.documentElement.dataset.motion === "off" ? "Koppintás: indítás és megállítás. Húzás: forgatás. Két ujj: nagyítás." : "Húzás: forgatás. Koppintás: megállítás. Két ujj: nagyítás.");
+ 
+const NAMED = { kmh: ["Sebesség", v => `${String(v).replace(".", ",")} km/h`], pct: ["Emelkedő", v => `${String(v).replace("-", "−")} %`] };
+const setting = k => D.vary[k] ? `<div class="vary">${Object.entries(D.vary[k]).map(([a, [v]]) => `<div role="group" aria-label="${NAMED[a][0]}"><span>${NAMED[a][0]}: <output data-of="${a}" data-n="${v}">${NAMED[a][1](v)}</output></span>${[["-1", "−", "kevesebb"], ["1", "+", "több"]].map(([d, s, t]) => `<button type="button" class="btn" data-a="vary" data-v="${a}" data-d="${d}" aria-label="${NAMED[a][0]}: ${t}">${s}</button>`).join("")}</div>`).join("")}</div>` : "";
+ 
+const ways = k => { const a = (M[k].axes || []).find(a => a.o.some(o => D.ids.includes(k + "/" + o.v))); return a ? a.o.map((o, i) => [i ? `${k}/${o.v}` : k, o.hu, o, a.n]).filter(([x]) => D.ids.includes(x)) : []; };
+function details(k, on = k) {
+  const w = ways(k), m = { ...M[k], ...(({ m, h } = {}) => m ? { m, h } : {})(w.find(x => x[0] === on)?.[2]) }, p = Object.entries({ ...(m.params || {}), ...Object.assign({}, ...(m.axes || []).flatMap(a => a.o.map(o => o.params || {}))) });
+  dlg.innerHTML = `<div class="sh"><h2>${esc(m.hu)}</h2>${m.en.toLowerCase() === m.hu.toLowerCase() ? "" : `<p class="lo" lang="en">${esc(m.en)}</p>`}${pic(k) ? `<div class="art" data-big data-fig="${pic(on)}" data-i="m"${D.vary[pic(on)] ? ` data-act="${Object.values(D.vary[pic(on)]).map(v => v[0])}"` : ""}></div>${w.length ? `<div class="fr shade" role="group" aria-label="${esc(w[0][3])}">${w.map(([x, n]) => `<button type="button" class="btn" data-a="way" data-v="${x}" aria-pressed="${x === on}">${esc(n)}</button>`).join("")}</div>` : ""}<p class="lo shade">${TURN}</p>${setting(pic(on))}` : ""}${m.how ? `<p>${esc(m.how)}</p>` : ""}${doseOf(m) ? `<p><b>${m.roles.includes("train") || m.roles.includes("cardio") ? "Adag bemelegítéshez vagy kiegészítéshez" : "Adag"}:</b> ${esc(doseOf(m))}.</p>` : ""}
+  ${m.m ? `<p>${pic(k) ? `<i class="mk"></i>` : ""}<b>${m.kind === "stretch" ? "Nyújtott izmok" : "Fő izmok"}:</b> ${names(m.m)}${m.h ? `. ${pic(k) ? `<i class="mk h"></i>` : ""}<b>${m.kind === "stretch" ? "Kissé nyújtott izmok" : "Segítő izmok"}:</b> ${names(m.h)}` : ""}.</p>${pic(k) ? `<p class="lo shade">Az árnyalat erőssége a mozgást követi (szemléltetés).</p>` : ""}` : ""}${m.j ? `<p class="lo">Ízület: ${m.j.map(x => D.joints[x]).join(", ")}.</p>` : ""}${m.needs ? `<p class="lo">Szükséges: ${esc(m.needs)}.</p>` : ""}
+  ${(m.axes || []).map(a => `<p><b>${esc(a.n)}:</b> ${esc([a.d, ...a.o.map(o => o.hu + (o.note ? ` (${low(o.note)})` : ""))].filter(Boolean).map(low).join("; "))}.</p>`).join("")}${p.length ? `<p><b>Beállítások:</b> ${p.map(([x]) => D.params[x][0] + (D.params[x][1] ? ` (${D.params[x][1]})` : "")).join(", ")}.</p>` : ""}
+  <p class="lo">Felhasználás: ${m.roles.map(r => D.roles[r].toLowerCase()).join(", ")}.</p><button type="button" class="btn line" data-a="close">Bezárás</button></div>`;
+  if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; figures();
+}
+
+
+const inside = new Map(), files = k => [D.figures, ...(D.live[k] || []).map(p => D.packs[p])];
+const put = src => { if (!inside.has(src)) inside.set(src, figCode(src).then(t => { const s = document.createElement("script"); s.textContent = t; document.head.append(s); }).catch(e => { inside.delete(src); throw e; })); return inside.get(src); };
+function figures() {
+  document.querySelectorAll("[data-fig]").forEach(h => { const l = files(h.dataset.fig); l.forEach(s => inside.has(s) || figCode(s).catch(() => { }));
+    l.reduce((p, s) => p.then(() => put(s)), Promise.resolve()).then(() => h.classList.remove("nofig"), () => h.classList.add("nofig")); });
+}
+
+
+
+function steps(id) {
+  return B[id].items.flatMap(x => { if (x.plan || !x.s) return [{ x }]; return Array.from({ length: x.n }, (_, i) => x.side ? ["egyik oldal", "másik oldal"].map(s => ({ x, s, i })) : [{ x, i }]).flat(); });
+}
+const save = () => { try { run ? localStorage.setItem(KEY, JSON.stringify({ ...run, at: Date.now() })) : localStorage.removeItem(KEY); } catch { } };
+const cur = () => run.steps[run.k];
+let au = null; const loud = () => { try { return !!localStorage.getItem(SOUND); } catch { return false; } };
+const ready = () => { if (loud()) try { au ??= new AudioContext(); au.resume(); } catch { } };
+function signal(n = 1) {
+  navigator.vibrate?.(n > 1 ? [200, 120, 200] : [120]); if (!au || !loud()) return;
+  for (let i = 0; i < n; i++) { const o = au.createOscillator(), g = au.createGain(), at = au.currentTime + i * .22; o.frequency.value = 880; g.gain.setValueAtTime(.25, at); g.gain.exponentialRampToValueAtTime(.001, at + .18); o.connect(g).connect(au.destination); o.start(at); o.stop(at + .2); }
+}
+const ahead = id => [...new Set(B[id].items.flatMap(x => pic(x.id) ? files(pic(x.id)) : []))].forEach(s => figCode(s).catch(() => { }));   
+function begin(id) { ahead(id); run = { id, steps: steps(id), k: 0, t0: Date.now() }; save(); render(); scrollTo(0, 0); }
+function to(k, flow) {   
+  run.k = k; delete run.end; delete run.left; delete run.gap;
+  if (flow && k < run.steps.length && cur().x.s) { run.gap = 1; run.end = Date.now() + GAP * 1000; } save(); render();
+}
+function lead() {
+  const b = B[run.id], n = run.steps.length; if (run.k >= n) return `<div class="run"><div class="now"><h2>Kész</h2><p class="do">${esc(b.hu)}</p><p>${Math.max(1, Math.round((run.t1 - run.t0) / 60000))} perc.</p></div><button type="button" class="btn line" data-a="quit">Vissza a mozgástárhoz</button></div>`;
+  const s = cur(), nx = run.steps[run.k + 1], timed = !!s.x.s, going = !!run.end, part = [s.x.n > 1 && s.i !== undefined && `${s.i + 1}. / ${s.x.n}`, s.s].filter(Boolean).join(", ");
+  return `<div class="run"><div class="rh"><div><h1 style="font-size:26px;margin:0">${esc(b.hu)}</h1><p class="lo">${run.k + 1} / ${n}${b.note ? ` · ${esc(b.note)}` : ""}</p></div><button type="button" class="txt" data-a="quit">Befejezés</button></div><div class="seg" aria-hidden="true">${run.steps.map((_, i) => `<i class="${i <= run.k ? "on" : ""}"></i>`).join("")}</div>
+  <section class="now" aria-live="polite">${pic(s.x.id) ? `<div class="art" data-big data-fig="${pic(s.x.id)}" data-i="r"></div>` : ""}<h2>${esc(s.x.hu)}</h2><p class="do">${esc(s.x.dose)}${part ? ` · ${part}` : ""}</p>${timed ? `<div class="t" id="t" role="timer"></div><p id="tl"></p>` : ""}${s.x.how ? `<p>${esc(s.x.how)}</p>` : ""}</section>
+  <p class="lo">${nx ? `Következő: ${esc(nx.x.hu)}${nx.s ? `, ${nx.s}` : ""}.` : "Utolsó lépés."}</p>${timed ? `<div class="two"><button type="button" class="txt" data-a="next">Kihagyás</button></div>` : ""}
+  <div class="go"><button type="button" class="btn" data-a="prev" ${run.k ? "" : "disabled"}>Vissza</button>${timed ? `<button type="button" class="btn ok" data-a="${going ? "pause" : "go"}">${going ? "Megállítás" : run.left ? "Folytatás" : "Indítás"}</button>` : `<button type="button" class="btn ok" data-a="next">Kész</button>`}</div></div>`;
+}
+function tick() {
+  if (!run || run.k >= run.steps.length || !cur().x.s) return; const ms = run.end ? run.end - Date.now() : run.left ?? cur().x.s * 1000;
+  if (run.end && ms <= 0) { if (run.gap) { delete run.gap; run.end = Date.now() + cur().x.s * 1000; signal(); save(); render(); } else { signal(2); next(true); } return; }
+  const t = $("#t"); if (t) { t.textContent = mmss(Math.ceil(ms / 1000)); $("#tl").textContent = run.gap ? "Helyezkedés, hamarosan indul." : run.end ? "Tartás, folyamatos légzés." : ""; if (!cur().x.s || cur().x.id.match(/^(run|walk|bike|row|jog|jump|swim|strides|spin)/)) $("#tl").textContent = run.gap ? "Hamarosan indul." : ""; }
+}
+function next(flow) { if (run.k + 1 >= run.steps.length) { run.t1 = Date.now(); history.replaceState(null, "", location.pathname); } to(run.k + 1, flow); }
+setInterval(tick, 200);
+let lock = null; async function awake() { const on = run && run.k < run.steps.length && !document.hidden; if (on && !lock) { lock = "asking"; try { lock = await navigator.wakeLock.request("screen"); lock.addEventListener("release", () => { lock = null; }); } catch { lock = null; } } else if (!on && lock?.release) { lock.release(); lock = null; } }
+document.addEventListener("visibilitychange", () => { awake(); tick(); });
+
+let shown = null;   
+function render() {
+  document.body.classList.toggle("full", !!run); if (run) $("#app").innerHTML = lead(); else home();
+  const view = run ? "r" + run.k + (run.t1 ? "e" : "") : "h" + tab, M = window.TIQ_MOVE;
+  if (M && shown !== null && view !== shown) { const a = +shown.slice(1), b = +view.slice(1); M.enter(run && shown[0] === "r" ? $("#app").children : shown[0] === view[0] ? document.querySelectorAll(".blk>li") : $("#app").children, run && shown[0] === "r" && b !== a ? Math.sign(b - a) : 0); }
+  shown = view; figures(); tick(); awake();
+}
+const A = {
+  tab(b) { tab = b.dataset.v; render(); const n = document.querySelector(`[data-a=tab][data-v="${tab}"]`); if (n) n.focus({ preventScroll: true }); }, kind(b) { kind = b.dataset.v; all = false; row(b); found(); rise(); }, mus(b) { mus = b.dataset.v; all = false; row(b); found(); rise(); }, all() { const n = $("#ls").querySelectorAll("li").length; all = true; found(); rise(n); },
+  vary(b) {
+    const box = b.closest(".vary"), art = dlg.querySelector(".art"), a = b.dataset.v, [, lo, hi, by] = D.vary[art.dataset.fig][a], o = box.querySelector(`[data-of=${a}]`), n = Math.max(lo, Math.min(hi, +o.dataset.n + b.dataset.d * by));
+    o.dataset.n = n; o.textContent = NAMED[a][1](n); b.parentNode.querySelectorAll("button").forEach(x => { x.disabled = x.dataset.d > 0 ? n >= hi : n <= lo; }); art.dataset.act = [...box.querySelectorAll("output")].map(x => x.dataset.n).join();
+  },
+  way(b) { const x = b.parentNode.scrollLeft, y = dlg.scrollTop; details(b.dataset.v.split("/")[0], b.dataset.v); dlg.scrollTop = y; const n = dlg.querySelector(`[data-a=way][data-v="${b.dataset.v}"]`); n.parentNode.scrollLeft = x; n.focus({ preventScroll: true }); n.scrollIntoView({ inline: "center", block: "nearest", behavior: still ? "auto" : "smooth" }); },
+  open(b) { details(b.dataset.v); }, close() { dlg.close(); }, block(b) { history.replaceState(null, "", "#" + b.dataset.v); begin(b.dataset.v); },
+  go() { run.end = Date.now() + (run.left ?? cur().x.s * 1000); delete run.left; save(); render(); }, pause() { run.left = Math.max(1000, run.gap ? cur().x.s * 1000 : run.end - Date.now()); delete run.end; delete run.gap; save(); render(); },
+  next() { next(true); }, prev() { to(run.k - 1); }, quit() { run = null; save(); history.replaceState(null, "", location.pathname); render(); scrollTo(0, 0); },
+};
+const rise = (from = 0) => { if (window.TIQ_MOVE) TIQ_MOVE.enter([...$("#ls").querySelectorAll("li")].slice(from, from + 14), 0); };   
+const row = b => b.parentNode.querySelectorAll(".btn").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+
+let tap = null; addEventListener("click", ev => { const p = tap; tap = { t: ev.timeStamp, x: ev.clientX, y: ev.clientY }; if (run && p && ev.isTrusted && ev.target.closest("[data-a]") && ev.timeStamp - p.t < 400 && Math.hypot(ev.clientX - p.x, ev.clientY - p.y) < 30) { ev.preventDefault(); ev.stopPropagation(); } }, true);
+document.addEventListener("click", ev => { if (ev.target === dlg) { dlg.close(); return; } const b = ev.target.closest("[data-a]"); if (!b || b.disabled) return; ready(); A[b.dataset.a](b); });
+document.addEventListener("input", ev => { if (ev.target.matches(".find")) { q = ev.target.value; all = false; found(); } });
+function address() {
+  const h = decodeURIComponent(location.hash.slice(1)); if (B[h]) { tab = TABS[B[h].role] ? B[h].role : "mobility"; if (!run || run.id !== h) { begin(h); return; } }
+  else if (h.startsWith("izom=") && came) run = null;  
+  else if (h.startsWith("izom=")) { run = null;   
+    mus = h.slice(5) in D.muscles ? h.slice(5) : ""; kind = "stretch"; } const back = came; came = false; render(); if (M[h]) details(h); else if (mus && !run && !back) $(".find").scrollIntoView();
+}
+addEventListener("hashchange", address);
+{ const r = kept(KEY, null); if (r && B[r.id] && Date.now() - r.at < 2 * 36e5 && JSON.stringify(r.steps) === JSON.stringify(steps(r.id)) && r.k < r.steps.length) { run = r; if (run.end && run.end < Date.now()) { delete run.end; delete run.gap; run.left = 0; delete run.left; } } }
+address(); setTimeout(() => figCode(D.figures).catch(() => { }), 3000);
+</script></body></html>
