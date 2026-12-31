@@ -93,10 +93,11 @@ const num = (v, d = 0) => { const [a, b] = v.toFixed(d).split("."), n = a.length
 const tons = v => v >= 1e4 ? [num(v / 1000, v < 1e5 ? 1 : 0), "t"] : [num(v), "kg"], ton = v => tons(v).join("\u00a0"), mass = t => (t.about ? "kb.\u00a0" : "") + ton(t.kg);
 const said = t => `${num(t.n, 1)} ${t.name}`;
  
-const fits = kg => THINGS.filter(t => kg / t.kg >= .97 && kg / t.kg <= 5.4).map(t => ({ ...t, n: kg / t.kg })).sort((a, b) => Math.abs(a.n - Math.round(a.n)) / a.n - Math.abs(b.n - Math.round(b.n)) / b.n || b.kg - a.kg);
  
-const some = kg => THINGS.filter(t => kg / t.kg >= .1 && kg / t.kg < 24.05).map(t => ({ ...t, n: kg / t.kg })), pick = (kg, id) => some(kg).find(t => t.id === id) || fits(kg)[0];
-const choice = (kg, id) => `<h2>Tárgy választása</h2><div class="objs">${some(kg).map(t => `<button type="button" data-a="onbar" data-v="${t.id}" aria-pressed="${t.id === id}">${icon(t.id)}<b>${said(t)}</b></button>`).join("")}</div>`;
+const fits = (kg, all = Infinity) => THINGS.filter(t => t.kg <= all && kg / t.kg >= .97 && kg / t.kg <= 5.4).map(t => ({ ...t, n: kg / t.kg })).sort((a, b) => Math.abs(a.n - Math.round(a.n)) / a.n - Math.abs(b.n - Math.round(b.n)) / b.n || b.kg - a.kg);
+ 
+const some = (kg, all = Infinity) => THINGS.filter(t => t.kg <= all && kg / t.kg >= .1 && kg / t.kg < 24.05).map(t => ({ ...t, n: kg / t.kg })), pick = (kg, id, all) => some(kg, all).find(t => t.id === id) || fits(kg, all)[0] || some(kg, all).filter(t => t.n >= 1).at(-1);
+const choice = (kg, id, all) => `<h2>Tárgy választása</h2><div class="objs">${some(kg, all).map(t => `<button type="button" data-a="onbar" data-v="${t.id}" aria-pressed="${t.id === id}">${icon(t.id)}<b>${said(t)}</b></button>`).join("")}</div>`;
  
 let uid = 0;
 function scene(t, still) {
@@ -110,7 +111,8 @@ function scene(t, still) {
   return `<svg class="scene obj${still ? " still" : ""}" viewBox="0 0 360 ${(bar + 54).toFixed(0)}" role="img" aria-label="${said(t)} egy súlyzórúdon"><g class="lift"><rect x="2" y="${bar - 3}" width="356" height="6" rx="3"/>${plate(30, 40)}${plate(17, 32)}${plate(319, 40)}${plate(332, 32)}${out}</g></svg>`;
 }
 const icon = id => `<svg class="obj" viewBox="0 0 200 118" aria-hidden="true">${DRAW[id]}</svg>`, next = kg => THINGS.find(t => t.kg > kg);
-return { THINGS, num, tons, ton, mass, said, fits, pick, choice, scene, icon, next };
+const secret = `<svg class="obj" viewBox="0 0 200 118" aria-hidden="true"><text class="q" x="100" y="102" text-anchor="middle">?</text></svg>`;
+return { THINGS, num, tons, ton, mass, said, fits, pick, choice, scene, icon, secret, next };
 })();
 
  

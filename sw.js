@@ -1,24 +1,24 @@
-const VERSION = "d4a4578f", OURS = "solo-page-", CACHE = OURS + VERSION;
+const VERSION = "4d359ea4", OURS = "solo-page-", CACHE = OURS + VERSION;
 const FILES = {
  "figures-bike.js": "787ad4f8550a6d66f5dc009444f9d63f88c884dae374d8cf4558961236b7926f",
  "figures-gym.js": "c26db983ef1716bc06eb23ceb3f7526cd872711e6f68d23bbd076d4553156c92",
  "figures-head.js": "33b3dd35509a61573c4efbd49f245eefe7d86cbcc2bff291046b133a60aaec9c",
  "figures-land.js": "693f1540d02f09a79dd1e1e2f975ae549d483781da2c34eba54977d3bc0c3b31",
  "figures-run.js": "eee2748a033edd8623fbddaf5508cab55d2e9c4075efce405c2220a19d0b1d94",
- "figures.js": "5c9f9bd8867bf3bd77b4d4f885b85a464b51a1b24f5d8abd5e65c80f621ccff0",
+ "figures.js": "c6fbb67a007c62aeb90c410c0b7738336b721563e095e17d8ae46f4b4f5598f0",
  "fonts/anybody-latin.woff2": "93ee71bb011c5652628bb0b771b26179e3ac5db51034ac9eaca72a0ff0e0604e",
  "fonts/instrument-sans-latin.woff2": "6facdce7dedba6b20bacfa94f5d081f8c48584e2eef0a4f50819e94010208acb",
  "icon-192.png": "81603bff1ce1666fb2fc9dee9ccc98681c7a45994d0acc16310818fd5c7f59dc",
  "icon-512.png": "29a7c9a524656e949d8f9c587c62cd6de476da018194f1e613fcdbcedf2f6acb",
- "index.html": "d733daa4f901c419328bdaa059fcc03499e95f449272db9dc0970764ee74b817",
+ "index.html": "becf628656b757a9a581b304f42e71041f02241dd82a74ec3d9074330a307f96",
  "manifest.webmanifest": "106707bc471f7a7081724fa68e5d51ef4b9d8fe7e61f29d4a245c0b1a9291622",
- "moves.html": "1a51781691c579e8813886bb7953871c9b8e3da248fd16125123452ec77bf93a",
- "muscles.html": "4cfcf9d985eb21f48e845b9aea001d66e18249fc6a5d27bf43c061d16df5e98e",
+ "moves.html": "19f1a5e8c08a756ca173e3892b3e8286425b7d172c1f827bd8a602521e8d1504",
+ "muscles.html": "9917f922820f6c1da20d2b155e757323372662cf99ea92faedc0e0234b88f471",
  "strength-calendar.js": "797842b969d56de9338c618a2792861f0146d5065d996bcbd51d3a1055204eed",
  "strength-gear.js": "8eb1e9268699d01ff43af53c19512ec95acf700d7984bca7f09d8d14e105896d",
  "strength-past.js": "ae8507af0b58f81d0ac189377170a66090c81979d3e8d434fccf9818a07226a9",
- "strength-things.js": "efa7d85b8786bedbdc8610467e8e1ce807f750949701982a9efef8455beacf9e",
- "strength_stats.html": "91b2633ff5dae2d99ac1e443aeaa90a364758e0aada6a228b81bbdcb94607842"
+ "strength-things.js": "55c32ac687c626636d8524a13ef0f864c2768f1afdee73c133640e4e96ab55da",
+ "strength_stats.html": "2b5be3cc120f0c80a8c80c75a3334cfede9acd55e0129e252d7e7fd86cef1e7c"
 };
 const sha256 = async b => [...new Uint8Array(await crypto.subtle.digest("SHA-256", b))].map(x => (x + 256).toString(16).slice(1)).join("");
 self.addEventListener("install", e => {
