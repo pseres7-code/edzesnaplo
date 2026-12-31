@@ -611,7 +611,7 @@ window.RECIPES = {
 "smith_squat": {"rest": 1, "smith": 1, "bar": 20, "name": "Guggolás Smith-gépen", "pattern": "bar_squat", "cam": {"c": [-0.06, 1.07, -0.09], "h": 2.67, "w": 2.02, "yaw": 40, "pitch": 5}, "put": "two", "m": {"quad": 1, "glute": 0.6, "add": 0.6}, "demo": [20, 180, 2.5, 60], "vars": {"front": {"front": 1}, "wide": {"stance": 10}, "narrow": {"stance": -6}}, "mix": {"front+wide": {}, "front+narrow": {}}},
 "smith_lunge": {"rest": 1, "one": 1, "smith": 1, "bar": 20, "name": "Kitörés Smith-gépen", "pattern": "smith_lunge", "cam": {"c": [-0.03, 1.09, -0.07], "h": 2.7, "w": 1.94, "yaw": 60, "pitch": 5}, "put": "two", "m": {"quad": 1, "glute": 0.6, "add": 0.6}, "demo": [20, 120, 2.5, 40], "vars": {"static": {"stay": 1}}},
 "smith_good_morning": {"rest": 1, "smith": 1, "bar": 20, "name": "Good morning Smith-gépen", "pattern": "good_morning", "cam": {"c": [-0.09, 1.06, 0.05], "h": 2.75, "w": 1.98, "yaw": 125, "pitch": 8}, "put": "two", "m": {"ham": 1, "glute": 0.6, "erector": 0.6}, "demo": [20, 100, 2.5, 40]},
-"smith_calf_raise": {"rest": 1, "smith": 1, "bar": 20, "name": "Álló vádliemelés Smith-gépen", "pattern": "bar_calf", "cam": {"c": [-0.1, 0.99, 0.06], "h": 2.88, "w": 2.02, "yaw": 142, "pitch": 16}, "put": "two", "m": {"calf": 1}, "demo": [20, 180, 2.5, 60], "vars": {"out": {"yaw": 28}, "in": {"yaw": -20}}},
+"smith_calf_raise": {"rest": 1, "smith": 1, "bar": 20, "name": "Álló vádliemelés Smith-gépen", "pattern": "bar_calf", "cam": {"c": [-0.1, 0.99, 0.06], "h": 2.88, "w": 2.02, "yaw": 142, "pitch": 16}, "put": "two", "m": {"calf": 1}, "demo": [20, 180, 2.5, 60], "vars": {"out": {"yaw": 28}, "in": {"yaw": -20}, "single": {"one": 1, "air": "right", "demo": [20, 120, 2.5, 40]}}},
 "smith_bench_press": {"rest": 1, "tilt": 0, "smith": 1, "bar": 20, "name": "Fekvenyomás Smith-gépen", "pattern": "bar_press", "cam": {"c": [-0.11, 1, -0.38], "h": 2.96, "w": 2.03, "yaw": 50, "pitch": 18}, "put": "two", "m": {"pec": 1, "dfront": 0.6, "triceps": 0.6}, "demo": [20, 160, 2.5, 60], "vars": {"wide": {"gx": 0.5}, "narrow": {"close": 1, "m": {"triceps": 1, "pec": 0.6, "dfront": 0.6}}, "paused": {"pause": "low"}}, "mix": {"wide+paused": {}, "narrow+paused": {}}},
 "incline_smith_press": {"tilts": {"30": 30, "15": 15, "45": 45}, "rest": 1, "tilt": 30, "smith": 1, "bar": 20, "name": "Fekvenyomás ferde padon Smith-gépen", "pattern": "bar_press", "cam": {"c": [-0.11, 1.02, -0.23], "h": 2.89, "w": 2.02, "yaw": 50, "pitch": 14}, "put": "two", "m": {"pec": 1, "dfront": 0.6, "triceps": 0.6}, "demo": [20, 140, 2.5, 50], "vars": {"wide": {"gx": 0.5}, "narrow": {"close": 1, "m": {"triceps": 1, "pec": 0.6, "dfront": 0.6}}, "paused": {"pause": "low"}}, "mix": {"wide+paused": {}, "narrow+paused": {}}},
 "smith_row": {"smith": 1, "bar": 20, "rest": 0, "name": "Döntött törzsű evezés Smith-gépen", "pattern": "bar_row", "cam": {"c": [-0.11, 1.06, 0.17], "h": 2.74, "w": 1.97, "yaw": 124, "pitch": 8}, "put": "two", "m": {"lat": 1, "midback": 1, "biceps": 0.6, "dback": 0.6}, "demo": [20, 140, 2.5, 50]},
@@ -1031,7 +1031,7 @@ const PATTERNS = {
  
 const PLATES = [20, 15, 10, 5, 2.5, 1.25], THICK = { 20: .045, 15: .040, 10: .034, 5: .028, 2.5: .022, 1.25: .018 };
 const WIDE = { 20: .225, 15: .200, 10: .165, 5: .125, 2.5: .098, 1.25: .078 };   
-const split = kg => { const out = []; for (const p of PLATES) while (kg >= p - 1e-6) { out.push(p); kg -= p; } return out; };
+const split = kg => { const own = window.TIQ_SPLIT?.(kg); if (own) return own; const out = []; for (const p of PLATES) while (kg >= p - 1e-6) { out.push(p); kg -= p; } return out; };
  
 const NAMES = { quad: 'Combfeszítő', glute: 'Farizom', ham: 'Combhajlító', add: 'Combközelítő', calf: 'Vádli', shin: 'Sípcsonti izom', abs: 'Hasizom', obl: 'Ferde hasizom', erector: 'Hátfeszítő', lat: 'Széles hátizom', trap: 'Csuklyásizom', midback: 'Lapockazárók', pec: 'Mellizom', dfront: 'Elülső vállizom', dside: 'Oldalsó vállizom', dback: 'Hátsó vállizom', biceps: 'Karhajlító', triceps: 'Karfeszítő', fore: 'Alkar', neck: 'Nyak', serr: 'Fűrészizom', cuff: 'Vállforgatók' };
  
@@ -1074,7 +1074,7 @@ const plates = (id, kg) => { const h = EX[id].kg.how; return h === 'two' ? split
 const TURN = [[-1, 0, 0], [0, 1, 0], [0, 0, -1]], FRONT = [[0, 0, 1], [0, 1, 0], [-1, 0, 0]], SLAB = .029, N_SLAB = 20;
 
 
-const aimed = (id, kg) => { const E = EX[id], h = E.kg.how; return h === 'dumbbell' ? Math.min(E.pair ? kg / 2 : kg, 70) : h === 'stack' ? clamp(Math.floor(kg / 5 + 1e-6), 1, N_SLAB) : 0; };
+const aimed = (id, kg) => { const E = EX[id], h = E.kg.how; return h === 'dumbbell' ? Math.min(kg, 70) : h === 'stack' ? clamp(Math.floor(kg / 5 + 1e-6), 1, N_SLAB) : 0; };
 const fits = (id, kg) => { const room = EX[id].kg.how === 'one' ? .24 : .222; let used = 0; return plates(id, kg).filter(k => (used += THICK[k] + .001) <= room); };   
 const gearState = (id, kg, tilt = EX[id].tilt) => ({ tilt, hold: kg > 0 ? 1 : 0, rack: fits(id, kg).map(k => ({ k, s: 1 })), num: aimed(id, kg), size: aimed(id, kg) });
 function advance(id, st, kg, dt, tilt = st.tilt) {   
@@ -1513,7 +1513,8 @@ Object.assign(PATTERNS, {
     return { trunk: tk, foot: { at: [.115, .09, z0 + fz], yaw: 5 }, kneePole: [.08, 0, 1], ...onBackGrip(b), right: { foot: { at: an, yaw: 6, pitch: f, toe: -f }, kneePole: [.04, 0, 1] }, gear: bar(q, b) }; },
   bar_calf(t, q) { 
     const yw = q.yaw ?? 5, f = lerp(34, -18, t), an = onBall([.105 + (yw > 5 ? .03 : yw < 5 ? .025 : 0), .108, .085], f, yw), hipz = lerp(.045, .005, t), tk = trunk(1 * R, 3 * R, 1 * R), hip0 = at(tk.pelvis, REST.hip), y = an[1] + Math.sqrt((LEG - .006) ** 2 - (hipz - an[2]) ** 2 - (an[0] - hip0[0]) ** 2); shift(tk, [0, y - hip0[1], 0]); const b0 = at(tk.chest, BAR); shift(tk, [0, 0, -.02 - b0[2]]); const b = at(tk.chest, BAR);
-    return { trunk: tk, foot: { at: an, yaw: yw, pitch: f, toe: -f }, kneePole: [Math.tan(yw * R) * .8, 0, 1], ...onBackGrip(b), gear: [g('block', [0, 0, .213]), ...bar(q, b)], links: [[[.105 + (yw > 5 ? .03 : yw < 5 ? .025 : 0), .108, .085], an]], held: [] }; },
+    const h2 = at(tk.pelvis, REST.hip), back = q.one ? { right: { foot: { at: [.105, h2[1] - .60, h2[2] - .36], pitch: 72, toe: 0 }, kneePole: [.05, 0, 1] } } : {};
+    return { trunk: tk, foot: { at: an, yaw: yw, pitch: f, toe: -f }, kneePole: [Math.tan(yw * R) * .8, 0, 1], ...onBackGrip(b), ...back, gear: [g('block', [0, 0, .213]), ...bar(q, b)], links: [[[.105 + (yw > 5 ? .03 : yw < 5 ? .025 : 0), .108, .085], an]], held: [] }; },
   bell_dead(t, q, th, tilt, hold, kg) { 
     const s = clamp(Math.cbrt(Math.max(kg, 2) / 16), .78, 1.3) * K.REAL, p = pull(t, { gx: .045, b0: .125, bz: .035, zs: .075, knee: 112, low: .244 * s, x: .245, yaw: 24, pole: .62, from: .1, head: 24 }); return { ...p, thumb: thumbIn, elbowPole: [1, 0, -.4], gear: [g('kettlebell', [0, p.grip[1], p.grip[2]])] }; },
   deadlift(t, q) { const p = pull(t, q.high ? { gx: .27, b0: .085, bz: .060, zs: .115, knee: 146, low: .50, from: .1, head: 20 } : q.sumo ? { gx: .165, b0: .105, bz: .050, z0: -.045, zs: .060, knee: 104, low: DISC, x: .355, yaw: 36, pole: .92, from: .1, head: 18 } : { shin: 1, gx: .255, b0: .085, bz: .064, zs: .110, knee: 96, low: DISC, head: 20 }); return { ...p, thumb: thumbIn, elbowPole: [.7, 0, -1], gear: [...(q.high ? [g('rack', [0, 0, .09])] : []), ...bar(q, [0, p.grip[1], p.grip[2]])] }; },

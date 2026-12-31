@@ -1,6 +1,6 @@
 # Edzésnapló
 
-Telefonra tehető erőedzésnapló: edzésterv, izomtérkép és mozgástár. Internet nélkül is működik.
+Telefonra tehető erőedzésnapló: edzésterv, statisztika, izomtérkép és mozgástár. Internet nélkül is működik.
 
 - Az edzések csak a telefonon tárolódnak, az oldal semmit nem küld el. Biztonsági mentés: a menü Mentés pontja.
 - Telepítés: az oldal megnyitása a telefon böngészőjében, majd a menüben „Hozzáadás a kezdőképernyőhöz” vagy „Alkalmazás telepítése”.

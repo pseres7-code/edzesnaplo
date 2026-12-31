@@ -1,19 +1,24 @@
-const VERSION = "7487a3d0", OURS = "solo-page-", CACHE = OURS + VERSION;
+const VERSION = "d4a4578f", OURS = "solo-page-", CACHE = OURS + VERSION;
 const FILES = {
  "figures-bike.js": "787ad4f8550a6d66f5dc009444f9d63f88c884dae374d8cf4558961236b7926f",
  "figures-gym.js": "c26db983ef1716bc06eb23ceb3f7526cd872711e6f68d23bbd076d4553156c92",
  "figures-head.js": "33b3dd35509a61573c4efbd49f245eefe7d86cbcc2bff291046b133a60aaec9c",
  "figures-land.js": "693f1540d02f09a79dd1e1e2f975ae549d483781da2c34eba54977d3bc0c3b31",
  "figures-run.js": "eee2748a033edd8623fbddaf5508cab55d2e9c4075efce405c2220a19d0b1d94",
- "figures.js": "74f80da3bd4fb7ea0fedd94adebcb02378d69b864c8ece673ac2dafaf1ce13e6",
+ "figures.js": "5c9f9bd8867bf3bd77b4d4f885b85a464b51a1b24f5d8abd5e65c80f621ccff0",
  "fonts/anybody-latin.woff2": "93ee71bb011c5652628bb0b771b26179e3ac5db51034ac9eaca72a0ff0e0604e",
  "fonts/instrument-sans-latin.woff2": "6facdce7dedba6b20bacfa94f5d081f8c48584e2eef0a4f50819e94010208acb",
  "icon-192.png": "81603bff1ce1666fb2fc9dee9ccc98681c7a45994d0acc16310818fd5c7f59dc",
  "icon-512.png": "29a7c9a524656e949d8f9c587c62cd6de476da018194f1e613fcdbcedf2f6acb",
- "index.html": "ed70ded17adb238a6d7716ff4de4b39345d3fb33866641397764fe7578081a11",
+ "index.html": "d733daa4f901c419328bdaa059fcc03499e95f449272db9dc0970764ee74b817",
  "manifest.webmanifest": "106707bc471f7a7081724fa68e5d51ef4b9d8fe7e61f29d4a245c0b1a9291622",
- "moves.html": "53902373baf3429e8605dce032a63ed22543f4a3ccc89e736bfa73db5f3141a4",
- "muscles.html": "079c75f5c5524b6ac8469c7e2d1489740d56503dd6544aca0a1ba43a2f338e00"
+ "moves.html": "1a51781691c579e8813886bb7953871c9b8e3da248fd16125123452ec77bf93a",
+ "muscles.html": "4cfcf9d985eb21f48e845b9aea001d66e18249fc6a5d27bf43c061d16df5e98e",
+ "strength-calendar.js": "797842b969d56de9338c618a2792861f0146d5065d996bcbd51d3a1055204eed",
+ "strength-gear.js": "8eb1e9268699d01ff43af53c19512ec95acf700d7984bca7f09d8d14e105896d",
+ "strength-past.js": "ae8507af0b58f81d0ac189377170a66090c81979d3e8d434fccf9818a07226a9",
+ "strength-things.js": "efa7d85b8786bedbdc8610467e8e1ce807f750949701982a9efef8455beacf9e",
+ "strength_stats.html": "91b2633ff5dae2d99ac1e443aeaa90a364758e0aada6a228b81bbdcb94607842"
 };
 const sha256 = async b => [...new Uint8Array(await crypto.subtle.digest("SHA-256", b))].map(x => (x + 256).toString(16).slice(1)).join("");
 self.addEventListener("install", e => {
@@ -30,7 +35,7 @@ self.addEventListener("activate", e => {
 });
 self.addEventListener("fetch", e => {
   const url = e.request.url.split(/[?#]/)[0], home = self.registration.scope;
-  if (e.request.method !== "GET" || !url.startsWith(home)) return;
+  if (!["GET", "HEAD"].includes(e.request.method) || !url.startsWith(home)) return;  
   const name = url.slice(home.length) || "index.html";
   if (Object.hasOwn(FILES, name)) e.respondWith(caches.open(CACHE).then(c => c.match(name)).then(hit => hit || fetch(e.request)));
 });
